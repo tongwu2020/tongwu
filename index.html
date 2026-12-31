@@ -1,513 +1,1875 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tong Wu — Senior Research Scientist at Google DeepMind researching LLM safety, security, and privacy, instruction hierarchy, reasoning control, and certifiably robust RAG.">
+  <meta name="author" content="Tong Wu">
+  <title>Tong Wu</title>
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Tong Wu - PhD student at Princeton University researching LLM safety, alignment, and reasoning">
-  <meta name="author" content="Tong Wu - Homepage - Princeton">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-  <title>Tong Wu - Homepage - Princeton</title>
-
-  <!-- Bootstrap core CSS -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Custom fonts for this template -->
-  <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-
-  <!-- Custom styles for this template -->
-  <link href="css/resume.min.css" rel="stylesheet">
-  
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVL953SGQN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-TVL953SGQN');
   </script>
 
   <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --subtle-border: #e6e8ec;
+      --link: #1772d0;
+      --link-hover: #f09228;
+      --award: #b91c1c;
+      --chip-bg: #f6f8fa;
+      --chip-active-bg: #1772d0;
+      --chip-active-text: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Open Sans', Arial, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
     }
-    
-    .container-fluid {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .bg-primary {
-      background-color: #2c3e50 !important;
-    }
-    
-    .text-primary {
-      color: #3498db !important;
-    }
-    
-    .navbar-dark .navbar-nav .nav-link {
-      color: rgba(255, 255, 255, 0.8);
-      transition: color 0.3s;
-    }
-    
-    .navbar-dark .navbar-nav .nav-link:hover {
-      color: #fff;
-    }
-    
-    section {
-      background-color: #fff;
-      border-radius: 8px;
-      box-shadow: 0 0 20px rgba(0,0,0,0.05);
-      margin-bottom: 20px;
-    }
-    
-    .title {
-      font-size: 42px;
-      font-weight: 600;
-      color: #2c3e50;
-    }
-    
-    .social-icons a {
-      background-color: #3498db;
-      transition: background-color 0.3s;
-    }
-    
-    .social-icons a:hover {
-      background-color: #2980b9;
-    }
-    
-    .resume-item {
-      margin-bottom: 1.5rem;
-    }
-    
-    .lead a {
-      color: #3498db;
+
+    a {
+      color: var(--link);
       text-decoration: none;
-      transition: color 0.3s;
+      transition: color 0.15s ease;
     }
-    
-    .lead a:hover {
-      color: #2980b9;
+
+    a:hover, a:focus-visible {
+      color: var(--link-hover);
       text-decoration: underline;
     }
-    
-    .section-title {
-      font-size: 28px;
-      color: #2c3e50;
-      margin-bottom: 20px;
-      font-weight: 600;
+
+    button {
+      font-family: inherit;
     }
-    
-    .publication-item {
-      padding: 5px;
-      border-radius: 8px;
-      transition: transform 0.3s, box-shadow 0.3s;
-      margin-bottom: 5px;
+
+    .page-wrap {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
     }
-    
-    .publication-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+
+    /* Hero section — Jeff Dean / Jon Barron two-column layout */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 12px 4px 20px;
     }
-    
-    .img-profile {
-      border: 3px solid #3498db;
+
+    .hero-bio {
+      flex: 1 1 63%;
+      min-width: 0;
     }
-    
-    hr {
-      border: 0;
-      height: 1px;
-      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1));
-      margin: 30px 0;
+
+    .hero-name {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: #111111;
+      line-height: 1.2;
     }
-    
-    .paper-link {
-      display: inline-block;
-      margin: 0 5px 5px 0;
+
+    .hero-bio p {
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    .hero-links {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px 8px;
+    }
+
+    .hero-links .sep {
+      color: #b0b7c0;
+      user-select: none;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      color: var(--link);
+      font-size: inherit;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .link-btn:hover, .link-btn:focus-visible {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .hero-photo-col {
+      flex: 0 0 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-photo-frame {
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--subtle-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      background: #f3f5f8;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Section headings */
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-heading {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 400;
+      color: #111111;
+      letter-spacing: -0.01em;
+    }
+
+    .section-intro {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    /* Controls bar for Publications */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--subtle-border);
+      background: var(--chip-bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--link);
+      color: var(--link);
+    }
+
+    .pill.active {
+      background: var(--chip-active-bg);
+      border-color: var(--chip-active-bg);
+      color: var(--chip-active-text);
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
       padding: 5px 10px;
-      background-color: #3498db;
-      color: white !important;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 0.9rem;
-      transition: background-color 0.3s;
+      font-size: 13px;
+      width: 185px;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
     }
-    
-    .paper-link:hover {
-      background-color: #2980b9;
-      text-decoration: none !important;
+
+    .search-input:focus {
+      border-color: var(--link);
+      box-shadow: 0 0 0 2px rgba(23, 114, 208, 0.12);
+    }
+
+    .sort-select {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 13px;
+      color: var(--text);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .controls-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Paper rows — classic 2-column thumbnail + details */
+    .papers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .paper-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 14px 12px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .paper-row:hover {
+      background-color: #fafbfc;
+    }
+
+    .paper-thumb-col {
+      flex: 0 0 176px;
+      position: relative;
+    }
+
+    .paper-thumb-box {
+      width: 176px;
+      height: 118px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid #d4d8de;
+      background: #ffffff;
+      position: relative;
+      transition: border-color 0.15s ease;
+    }
+
+    .paper-row:hover .paper-thumb-box {
+      border-color: #9aa4b2;
+    }
+
+    .paper-thumb-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .paper-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+    }
+
+    .paper-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .paper-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--link);
+    }
+
+    .paper-title-plain {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111111;
+    }
+
+    .paper-authors {
+      margin-top: 3px;
+      font-size: 13.5px;
+      color: #333840;
+      line-height: 1.45;
+    }
+
+    .paper-authors strong {
+      color: #111111;
+      font-weight: 700;
+    }
+
+    .paper-venue-line {
+      margin-top: 3px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+    }
+
+    .paper-venue {
+      font-style: italic;
+      color: #2c3138;
+    }
+
+    .paper-award {
+      color: var(--award);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .paper-links {
+      margin-top: 4px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .paper-links .sep {
+      color: #b0b7c0;
+    }
+
+    .paper-summary {
+      margin: 7px 0 0;
+      font-size: 13.8px;
+      line-height: 1.54;
+      color: #24292f;
+    }
+
+    .bibtex-panel {
+      margin-top: 8px;
+      background: #f6f8fa;
+      border: 1px solid #d8dee4;
+      border-radius: 5px;
+      padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #24292f;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    .bibtex-panel pre {
+      margin: 0;
+      padding-right: 48px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .bibtex-copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      border: 1px solid #d0d7de;
+      background: #ffffff;
+      color: var(--text);
+      font-family: 'Lato', 'Inter', sans-serif;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .bibtex-copy-btn:hover {
+      border-color: var(--link);
+      color: var(--link);
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--subtle-border);
+      border-radius: 6px;
+      margin: 8px 0;
+    }
+
+    /* Miscellanea / Research Areas / Service sections */
+    .misc-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .misc-item {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .misc-label {
+      flex: 0 0 160px;
+      font-weight: 700;
+      color: #222222;
+      font-size: 13.5px;
+    }
+
+    .misc-content {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* Honors list */
+    .honors-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.8px;
+    }
+
+    .honor-entry {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .honor-year {
+      flex: 0 0 54px;
+      color: var(--muted);
+      font-size: 12.8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--subtle-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f2328;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Email popover */
+    .email-popover-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .email-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #d7dde5;
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+      font-size: 13.5px;
+      color: #222222;
+      white-space: nowrap;
+    }
+
+    .email-popover.open {
+      display: inline-flex;
+    }
+
+    .email-popover code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.8px;
+      color: #111111;
+    }
+
+    .email-copy-btn {
+      border: 1px solid #d0d7de;
+      background: #f6f8fa;
+      color: var(--text);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .email-copy-btn:hover {
+      border-color: var(--link);
+      color: var(--link);
+    }
+
+    .email-popover-close {
+      background: none;
+      border: none;
+      padding: 0 2px;
+      cursor: pointer;
+      color: #7c8590;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .email-popover-close:hover {
+      color: #222222;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 680px) {
+      .hero {
+        flex-direction: column-reverse;
+        gap: 18px;
+        padding-top: 4px;
+      }
+
+      .hero-photo-col {
+        flex: 0 0 auto;
+      }
+
+      .hero-photo-frame {
+        width: 168px;
+        height: 168px;
+      }
+
+      .paper-row {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 10px;
+      }
+
+      .paper-thumb-col {
+        flex: 0 0 auto;
+        width: 100%;
+      }
+
+      .paper-thumb-box {
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+        aspect-ratio: 176 / 118;
+      }
+
+      .misc-item {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .misc-label {
+        flex: 0 0 auto;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .controls-right {
+        width: 100%;
+      }
     }
   </style>
-
 </head>
+<body>
+  <main class="page-wrap">
+    <!-- Hero / Bio -->
+    <header class="hero" id="top">
+      <div class="hero-bio">
+        <h1 class="hero-name">Tong Wu</h1>
+        <p>
+          I am a Senior Research Scientist on the Gemini Security team at <a href="https://deepmind.google/" target="_blank" rel="noopener noreferrer"><strong>Google DeepMind</strong></a>, working on defenses against prompt injection attacks and automated red teaming. I have contributed to the Gemini 3 and 4 model families&mdash;including <a href="https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/" target="_blank" rel="noopener noreferrer">Argon</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" target="_blank" rel="noopener noreferrer">Carbon</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener noreferrer">Neon</a>, and <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Titanium</a> (achieving state-of-the-art prompt injection robustness).
+        </p>
+        <p>
+          More broadly, my research addresses the security, safety, and privacy challenges of increasingly capable LLMs through simple, scalable methods grounded in rigorous theoretical principles&mdash;spanning prompt injection and instruction hierarchy (<a href="https://arxiv.org/abs/2410.09102" target="_blank" rel="noopener noreferrer">ISE</a>, <a href="https://arxiv.org/abs/2412.16682" target="_blank" rel="noopener noreferrer">Task Shield</a>), reasoning control (<a href="https://arxiv.org/abs/2503.24370" target="_blank" rel="noopener noreferrer">Thinking Intervention</a>, <a href="https://arxiv.org/abs/2507.15974" target="_blank" rel="noopener noreferrer">Inverse Scaling Law</a>), and certifiably robust and private RAG (<a href="https://arxiv.org/abs/2405.15556" target="_blank" rel="noopener noreferrer">RobustRAG</a>, <a href="https://arxiv.org/abs/2509.23519" target="_blank" rel="noopener noreferrer">ReliabilityRAG</a>, <a href="https://arxiv.org/abs/2305.01639" target="_blank" rel="noopener noreferrer">DP-ICL</a>).
+        </p>
+        <p>
+          I received my Ph.D. in Electrical and Computer Engineering from <a href="https://www.princeton.edu/" target="_blank" rel="noopener noreferrer">Princeton University</a> (2025), advised by Prof. <a href="https://www.princeton.edu/~pmittal/" target="_blank" rel="noopener noreferrer">Prateek Mittal</a> (thesis: <em>Towards Trustworthy Large Language Model Systems</em>). Previously, I earned my B.S. and M.S. in Computer Science from <a href="https://wustl.edu/" target="_blank" rel="noopener noreferrer">Washington University in St. Louis</a>, advised by Prof. <a href="https://vorobeychik.com/" target="_blank" rel="noopener noreferrer">Yevgeniy Vorobeychik</a>.
+        </p>
+        <nav class="hero-links" aria-label="Profile links">
+          <span class="email-popover-wrap">
+            <button type="button" class="link-btn" id="email-popover-btn" aria-expanded="false" aria-controls="email-popover">Email</button>
+            <div class="email-popover" id="email-popover" role="dialog" aria-label="Email address">
+              <code>tongwu98@outlook.com</code>
+              <button type="button" class="email-copy-btn" id="email-copy-btn">Copy</button>
+              <button type="button" class="email-popover-close" id="email-popover-close" aria-label="Close">&times;</button>
+            </div>
+          </span>
+          <span class="sep">/</span>
+          <a href="https://scholar.google.com/citations?user=dt0eV8CPx3AC&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
+          <span class="sep">/</span>
+          <a href="https://github.com/tongwu2020" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="sep">/</span>
+          <a href="https://www.linkedin.com/in/tongwu98/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="sep">/</span>
+          <a href="https://twitter.com/TongWu_Pton" target="_blank" rel="noopener noreferrer">Twitter</a>
+          <span class="sep">/</span>
+          <a href="#publications">Papers</a>
+          <span class="sep">/</span>
+          <a href="#service">Service</a>
+          <span class="sep">/</span>
+          <a href="#honors">Honors</a>
+        </nav>
+      </div>
 
-<body id="page-top">
+      <div class="hero-photo-col">
+        <div class="hero-photo-frame">
+          <img
+            id="portrait-img"
+            src="src/portrait.jpg"
+            alt="Tong Wu portrait"
+            width="215"
+            height="215"
+          >
+        </div>
+      </div>
+    </header>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-    <a class="navbar-brand js-scroll-trigger" href="#page-top">
-      <span class="d-block d-lg-none">Tong Wu</span>
-      <span class="d-none d-lg-block">
-        <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="src/1.png" alt="Tong Wu Profile Picture">
-      </span>
-    </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#about">About</a>
+    <!-- Publications -->
+    <section class="section" id="publications">
+      <h2 class="section-heading">Research Papers</h2>
+      <p class="section-intro">
+        For the complete and up-to-date list of publications, see my <a href="https://scholar.google.com/citations?user=dt0eV8CPx3AC&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar profile</a>.
+      </p>
+
+      <div class="controls-bar">
+        <div class="filter-pills" id="category-filters" role="group" aria-label="Filter papers by research area">
+          <button type="button" class="pill active" data-category="All">All</button>
+          <button type="button" class="pill" data-category="Selected">Selected</button>
+          <button type="button" class="pill" data-category="LLM Safety and Security">LLM Safety and Security</button>
+          <button type="button" class="pill" data-category="Privacy & Data">Privacy &amp; Data</button>
+          <button type="button" class="pill" data-category="Adversarial ML">Adversarial ML</button>
+        </div>
+
+        <div class="controls-right">
+          <input
+            type="search"
+            id="paper-search"
+            class="search-input"
+            placeholder="Filter title, author, venue..."
+            aria-label="Search research papers"
+          >
+          <select id="paper-sort" class="sort-select" aria-label="Sort papers">
+            <option value="featured">Sort: Featured</option>
+            <option value="year-desc">Sort: Most Recent</option>
+            <option value="year-asc">Sort: Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-meta">
+        <span id="results-count">Showing 20 of 20 publications</span>
+        <span>* Equal contribution</span>
+      </div>
+
+      <div class="papers-list" id="papers-container"></div>
+    </section>
+
+    <!-- Academic Service & Teaching -->
+    <section class="section" id="service">
+      <h2 class="section-heading">Service &amp; Teaching</h2>
+      <ul class="misc-list">
+        <li class="misc-item">
+          <div class="misc-label">Conference Reviewing</div>
+          <div class="misc-content">ICLR ('22, '24, '25), NeurIPS ('22, '23, '24, '25), ICML ('23, '24, '25, '26), COLM ('25, '26), CVPR ('25, '26), ECCV ('24), WACV ('22, '24, '25), KDD ('22), AAAI ('21), IEEE S&amp;P ('21).</div>
         </li>
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#Publication">Publications</a>
+        <li class="misc-item">
+          <div class="misc-label">Journal Reviewing</div>
+          <div class="misc-content">International Journal of Computer Vision (IJCV).</div>
         </li>
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#Miscellaneous">Miscellaneous</a>
+        <li class="misc-item">
+          <div class="misc-label">Princeton University</div>
+          <div class="misc-content">Teaching Assistant, <em>Security and Privacy</em> (2025) and <em>Information Security</em> (2024).</div>
         </li>
-        <!-- <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="src/Tong_CV.pdf">Curriculum Vitae</a>
-        </li> -->
+        <li class="misc-item">
+          <div class="misc-label">WashU in St. Louis</div>
+          <div class="misc-content">Teaching Assistant, <em>Introduction to Machine Learning</em> (2019, 2020, 2021).</div>
+        </li>
       </ul>
-    </div>
-  </nav>
-
-  <div class="container-fluid p-0">
-
-    <section class="p-3 p-lg-5 d-flex align-items-center" id="about">
-      <div class="w-100">
-        <p class="title  font-size-3">Tong Wu</p>
-        <p class="head mb-3 text-primary" style="font-size: 100%;">
-          <i class="fas fa-phone-alt mr-2 text-primary"></i>(765)-720-4989 &ensp; &ensp;
-          <i class="fas fa-envelope mr-2 text-primary"></i>tongwu@princeton.edu
-        </p>
-
-        <p class="lead mb-3" style="font-size: 100%;">
-       I am a Research Scientist in the Security and Privacy team at <a class="text-primary" href="https://deepmind.google/">Google DeepMind</a>.
-        </p>
-
-        <p class="lead mb-3" style="font-size: 100%;">
-          I completed my PhD at <a class="text-primary" href="https://www.princeton.edu/">Princeton University</a>, advised by Prof. <a class="text-primary" href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a>.  Previously, I earned my Bachelor's and Master's degrees from <a class="text-primary" href="https://wustl.edu/">Washington University in St. Louis</a>, advised by Prof. <a class="text-primary" href="http://vorobeychik.com/">Yevgeniy Vorobeychik</a>.
-        </p>
-        
-        <p class="lead mb-3" style="font-size: 100%;">
-          My research focuses on the safety challenges posed by increasingly powerful and intelligent large language models (LLMs). I am particularly interested in developing simple, scalable methods grounded in rigorous theoretical principles. Specifically, my work spans across:
-        </p>
-        
-        <div class="card mb-4 shadow-sm">
-          <div class="card-body">
-            <ul class="list-unstyled mb-0">
-              <li class="mb-3">
-                <div class="d-flex align-items-start">
-                  <i class="fas fa-brain text-primary mr-3 mt-1" style="font-size: 1.2rem;"></i>
-                  <div>
-            <strong>Reasoning Control:</strong>  I am particularly interested in reasoning LLMs. My recent research develops scalable methods to enhance their reliability and safety, including <a class="text-primary" href="https://arxiv.org/abs/2503.24370">Thinking Intervention</a>, a novel approach for steering reasoning trajectories within models. I also investigate the implications of the <a class="text-primary" href="https://arxiv.org/abs/2507.15974">Inverse Scaling Law</a> on robustness in safety tasks.
-                  </div>
-                </div>
-              </li>
-              <li class="mb-3">
-                <div class="d-flex align-items-start"> 
-                  <i class="fas fa-shield-alt text-primary mr-3 mt-1" style="font-size: 1.2rem;"></i>
-                  <div>
-                    <strong>Robust and Private RAG:</strong> I have developed certifiably robust retrieval-augmented generation systems (<a class="text-primary" href="https://arxiv.org/abs/2405.15556">RobustRAG</a>, <a class="text-primary" href="https://arxiv.org/abs/2509.23519">ReliabilityRAG</a>), where the generated responses are provably robust against misinformation in the retrieved documents. I have also designed differential private in-context learning (<a class="text-primary" href="https://arxiv.org/abs/2305.01639">DP-ICL</a>) that applies similar insights to ensure privacy guarantees.
-                  </div>
-                </div>
-              </li>
-              <li>
-                <div class="d-flex align-items-start">
-                  <i class="fas fa-tasks text-primary mr-3 mt-1" style="font-size: 1.2rem;"></i>
-                  <div>
-                    <strong>Instruction Hierarchy:</strong> I have worked on enhancing instruction hierarchy through architectural innovations (<a class="text-primary" href="https://arxiv.org/abs/2410.09102">ISE</a>) and robust verification mechanisms (<a class="text-primary" href="https://arxiv.org/abs/2412.16682">Task Shield</a>) that correctly prioritize critical instructions in LLM agents.
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-<!--         
-        <div class="alert alert-info mb-0" role="alert">
-          <i class="fas fa-bullhorn mr-2"></i><strong>Latest Updates:</strong>
-          <ul class="mb-0 mt-2">
-            <li><strong>Job Search:</strong> I am actively seeking full-time research positions starting <strong>December 2025</strong>. If you’re interested in my work, please feel free to reach out via email. You can also check my <a href="src/Tong_CV.pdf">CV</a>.</li>
-            <li><strong>Summer 2025:</strong> I am starting my internship at Google, working on <strong>Instruction Hierarchy</strong> for Gemini models!</li>
-          </ul>
-        </div> -->
-        
-
-        <!-- add some space -->
-        <br>
-        
-        <div class="social-icons p-1" >
-          <a href="https://scholar.google.com/citations?user=dt0eV8CPx3AC&hl=en" title="Google Scholar">
-            <i class="fab fa-google"></i>
-          </a>
-          <a href="https://github.com/tongwu2020" title="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/tongwu98/" title="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://twitter.com/TongWu_Pton" title="Twitter">
-            <i class="fab fa-twitter"></i>
-          </a>
-          <!-- <a href="./src/qrcode.jpg" title="WeChat">
-            <i class="fab fa-weixin"></i>
-          </a> -->
-        </div>
-
-      </div>
     </section>
 
-    <hr class="m-0">
-
-    <section class="p-3 p-lg-5 d-flex flex-column" id="Publication">
-      <div class="w-100">
-        <h2 class="mb-1 section-title">Selected Publications</h2>
-        <p class="small mb-4">* Equal contribution</p>
-        <ul class="list-unstyled"> 
-       <li class="publication-item">
-             <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">
-              Does More Inference-Time Compute Really Help Robustness?
-            </b> 
-            <br> <span style="font-size: 90%;"><b>Tong Wu</b>, <a href="https://xiangchong.xyz/">Chong Xiang</a>, <a href="https://tianhaowang.netlify.app/">Jiachen T. Wang</a>, <a href="https://weichen-yu.github.io/">Weichen Yu</a>, <a href="https://chawins.github.io/">Chawin Sitawarin</a>,  <a href="https://vsehwag.github.io/">Vikash Sehwag</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> Preprint &ensp; &ensp; 
-            <a href="https://arxiv.org/abs/2507.15974"  class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a>
-            </p>
-          </li>  
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">
-              Effectively Controlling Reasoning Models through Thinking Intervention
-            </b> 
-            <br> <span style="font-size: 90%;"><b>Tong Wu</b>, <a href="https://xiangchong.xyz/">Chong Xiang</a>, <a href="https://tianhaowang.netlify.app/">Jiachen T. Wang</a>, <a href="https://tsg.ece.cornell.edu/people/g-edward-suh/">G. Edward Suh</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> Preprint &ensp; &ensp; 
-            <a href="https://arxiv.org/abs/2503.24370" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a>
-            </p>
-          </li>  
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">
-            Instructional Segment Embedding: Improving LLM Safety with Instruction Hierarchy
-            </b> 
-            <br><span style="font-size: 90%;"><b>Tong Wu</b>, <a href="https://scholar.google.com/citations?user=7RmLVQkAAAAJ&hl=en">Shujian Zhang</a>, <a href="http://i2u.world/">Kaiqiang Song</a>, <a href="https://web.stanford.edu/~silei/">Silei Xu</a>, <a href="https://scholar.google.com/citations?user=VVtltoEAAAAJ&hl=en">Sanqiang Zhao</a>, Ravi Agrawal, Sathish Indurthi, <a href="https://xiangchong.xyz/">Chong Xiang</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a>, <a href="https://wzhouad.github.io/">Wenxuan Zhou</a></span>
-            <br> ICLR 2025 &ensp; &ensp; 
-            <a href="https://arxiv.org/abs/2410.09102" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a>
-            <a href="https://github.com/tongwu2020/ISE" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            </p>
-          </li>  
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Certifiably Robust RAG against Retrieval Corruption
-            </b> 
-            <br><span style="font-size: 90%;"><a href="https://xiangchong.xyz/">Chong Xiang*</a>, <b>Tong Wu*</b>, <a href="https://www.cs.princeton.edu/~zzhong/">Zexuan Zhong</a>, <a href="https://people.eecs.berkeley.edu/~daw/">David Wagner</a>, <a href="https://www.cs.princeton.edu/~danqic/">Danqi Chen</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> SATML 2026 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2405.15556" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            <a href="https://github.com/inspire-group/RobustRAG" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            </p>
-          </li>    
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Privacy-Preserving In-Context Learning for Large Language Models
-            </b> 
-            <br><span style="font-size: 90%;"><b>Tong Wu*</b>, <a href="https://ece.princeton.edu/people/ashwinee-panda">Ashwinee Panda*</a>, <a href="https://tianhaowang.netlify.app/">Jiachen T. Wang*</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> ICLR 2024 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2305.01639" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            <a href="https://github.com/tongwu2020/DP-ICL" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            <a href="src/PLI_DPICL.pdf" class="paper-link"><i class="fas fa-image mr-1"></i>Poster</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents
-            </b> 
-            <br><span style="font-size: 90%;"><a href="https://scholar.google.com/citations?user=haBpKDQAAAAJ&hl=en">Feiran Jia</a>, <b>Tong Wu</b>, Xin Qin, Anna Squicciarini </span>
-            <br> ACL 2025 Main &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2412.16682" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Uncovering Adversarial Risks of Test-Time Adaptation</b> 
-            <br><span style="font-size: 90%;"><b>Tong Wu</b>, <a href="https://scholar.google.com/citations?user=haBpKDQAAAAJ&hl=en">Feiran Jia</a>, <a href="https://unispac.github.io/">Xiangyu Qi</a>, <a href="https://tianhaowang.netlify.app/">Jiachen T. Wang</a>, <a href="https://vsehwag.github.io/">Vikash Sehwag</a>, <a href="https://smahloujifar.github.io/">Saeed Mahloujifar</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> ICML 2023 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2301.12576" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            <a href="tta_risk/index.html" class="paper-link"><i class="fas fa-globe mr-1"></i>Project</a> 
-            <a href="https://github.com/inspire-group/tta_risk" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Defending against Physically Realizable Attacks on Image Classification</b> 
-            <br><span style="font-size: 90%;"><b>Tong Wu</b>, <a href="https://liang-tong.me/">Liang Tong</a>, <a href="http://vorobeychik.com/">Yevgeniy Vorobeychik</a></span>
-            <br> ICLR 2020 <span class="badge badge-danger ml-2">Spotlight Presentation</span> &ensp; &ensp;
-            <a href="https://arxiv.org/abs/1909.09552" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            <a href="https://github.com/tongwu2020/phattacks" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            <a href="https://iclr.cc/virtual_2020/poster_H1xscnEKDr.html" class="paper-link"><i class="fas fa-video mr-1"></i>Video</a> 
-            <a href="./src/ptattack.pdf" class="paper-link"><i class="fas fa-file-powerpoint mr-1"></i>Slides</a>
-            </p>
-          </li>
-        </ul>
-
-        <h2 class="mb-4 mt-5 section-title">Other Publications</h2>
-
-        <ul class="list-unstyled">     
-                  <li class="publication-item">
-             <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">
-          ReliabilityRAG: Effective and Provably Robust Defense for RAG-based Web-Search
-            </b> 
-            <br>  <span style="font-size: 90%;"><a href="https://scholar.google.com/citations?user=7iLScDIAAAAJ&hl=en">Zeyu Shen</a>, <a href="https://basileal.com/">Basileal Imana</a>, <b>Tong Wu</b>, <a href="https://xiangchong.xyz/">Chong Xiang</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a>, <a href="https://www.korolova.com/">Aleksandra Korolova </a></span>
-            <br> NeurIPS 2025 &ensp; &ensp; 
-            <a href="https://arxiv.org/abs/2509.23519"  class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a>
-            <a href="https://github.com/zeyushen-yo/ReliabilityRAG" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            </p>
-          </li>  
-
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">GREATS: Online Selection of High-Quality Data for LLM Training in Every Iteration
-            </b> 
-            <br><span style="font-size: 90%;"><a href="https://tianhaowang.netlify.app/">Jiachen T. Wang</a>, <b>Tong Wu</b>, <a href="https://dawnsong.io/"> Dawn Song</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a>,  <a href="https://ruoxijia.info/">Ruoxi Jia</a></span>
-            <br> NeurIPS 2024 <span class="badge badge-danger ml-2">Spotlight Presentation</span> &ensp; &ensp;
-            <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed165f2ff227cf36c7e3ef88957dadd9-Abstract-Conference.html" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            <a href="https://github.com/Jiachen-T-Wang/GREATS" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Position Paper: Beyond Robustness Against Single Attack Types
-            </b> 
-            <br><span style="font-size: 90%;"><a href="https://sites.google.com/view/shdai/">Sihui Dai</a>, <a href="https://xiangchong.xyz/">Chong Xiang</a>, <b>Tong Wu</b>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> Preprint &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2405.01349" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">PatchCURE: Improving Certifiable Robustness, Model Utility, and Computation Efficiency of Adversarial Patch Defenses
-            </b> 
-            <br><span style="font-size: 90%;"><a href="https://xiangchong.xyz/">Chong Xiang</a>, <b>Tong Wu</b>, <a href="https://sites.google.com/view/shdai/">Sihui Dai</a>, <a href="https://scholar.google.com/citations?user=tbOf5iYAAAAJ&hl=en">Jonathan Petit</a>, <a href="https://www.cs.columbia.edu/~suman/">Suman Jana</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> USENIX 2024 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2310.13076" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">A Randomized Approach for Tight Privacy Accounting
-            </b> 
-            <br><span style="font-size: 90%;"><a href="https://tianhaowang.netlify.app/">Jiachen T. Wang</a>, <a href="https://smahloujifar.github.io/">Saeed Mahloujifar</a>, <b>Tong Wu</b>, <a href="https://ruoxijia.info/">Ruoxi Jia</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> NeurIPS 2023 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2304.07927" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Towards A Proactive ML Approach for Detecting Backdoor Poison Samples</b> 
-            <br><span style="font-size: 90%;"><a href="https://unispac.github.io/">Xiangyu Qi</a>, <a href="https://tinghaoxie.com/">Tinghao Xie</a>, <a href="https://tianhaowang.netlify.app/">Jiachen T. Wang</a>, <b>Tong Wu</b>, <a href="https://smahloujifar.github.io/">Saeed Mahloujifar</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> USENIX 2023 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2205.13616" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            <a href="https://github.com/Unispac/Fight-Poison-With-Poison" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Short: Certifiably Robust Perception Against Adversarial Patch Attacks: A Survey</b> 
-            <br><span style="font-size: 90%;"><a href="https://xiangchong.xyz/">Chong Xiang</a>, <a href="https://chawins.github.io/">Chawin Sitawarin</a>, <b>Tong Wu</b>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> VehicleSec2023 &ensp; &ensp; 
-            <a href="https://www.ndss-symposium.org/ndss-paper/auto-draft-379/" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a>
-            <a href="https://drive.google.com/file/d/1XXZkufk2ueLvNl7QUlxevyeNeEDjI-70/view?usp=share_link" class="paper-link"><i class="fas fa-video mr-1"></i>Video</a> 
-            <a href="https://docs.google.com/presentation/d/1PEQrz8lD0Bzl6QCtBUzk2xULgsRgGRTm/edit?usp=sharing&amp;ouid=116832966097136449073&amp;rtpof=true&amp;sd=true" class="paper-link"><i class="fas fa-file-powerpoint mr-1"></i>Slides</a> 
-            <a href="https://drive.google.com/file/d/1vPfkU0tPVQ-aBC_mEa_LsYZkmjPqyiEP/view?usp=share_link" class="paper-link"><i class="fas fa-image mr-1"></i>Poster</a> 
-            <a href="https://github.com/inspire-group/patch-defense-leaderboard" class="paper-link"><i class="fas fa-trophy mr-1"></i>Leaderboard</a>
-            <br><span class="badge badge-danger">Best Short/WIP Paper Award Runner-Up</span>
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Just Rotate it: Deploying Backdoor Attacks via Rotation Transformation</b> 
-            <br><span style="font-size: 90%;"><b>Tong Wu</b>, <a href="https://tianhaowang.netlify.app/">Jiachen T. Wang</a>, <a href="https://vsehwag.github.io/">Vikash Sehwag</a>, <a href="https://smahloujifar.github.io/">Saeed Mahloujifar</a>, <a href="https://www.princeton.edu/~pmittal/">Prateek Mittal</a></span>
-            <br> AISEC 2022 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2207.10825" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-            <a href="https://github.com/inspire-group/Rotation_BD" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a> 
-            <a href="https://youtu.be/6JIF8wnX34M" class="paper-link"><i class="fas fa-video mr-1"></i>Demo</a>
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Adversarial Robustness of Deep Sensor Fusion Models</b> 
-            <br><span style="font-size: 90%;">Shaojie Wang, <b>Tong Wu</b>, <a href="https://projects.ayanc.org/">Ayan Chakrabarti</a>, <a href="http://vorobeychik.com/">Yevgeniy Vorobeychik</a></span>
-            <br> WACV 2022 &ensp; &ensp;
-            <a href="https://arxiv.org/abs/2006.13192" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a>
-            <a href="https://github.com/Jossome/RobustSensorFusion" class="paper-link"><i class="fab fa-github mr-1"></i>Code</a>
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Systems and methods for defending against physical attacks on image classification</b> 
-            <br><span style="font-size: 90%;"><a href="http://vorobeychik.com/">Yevgeniy Vorobeychik</a>, <b>Tong Wu</b>, <a href="https://liang-tong.me/">Liang Tong</a></span>
-            <br> US Patent &ensp; &ensp;
-            <a href="https://patents.google.com/patent/US20210300433A1/en" class="paper-link"><i class="fas fa-file-alt mr-1"></i>Patent</a>         
-            </p>
-          </li>
-          <li class="publication-item">
-            <p class="mb-0"><b style="color: #2c3e50; font-size: 110%;">Can Optical Trojans Assist Adversarial Perturbations?</b> 
-            <br><span style="font-size: 90%;">Adith Boloor, <b>Tong Wu</b>, Patrick Naughton, <a href="https://projects.ayanc.org/">Ayan Chakrabarti</a>, Xuan Zhang, <a href="http://vorobeychik.com/">Yevgeniy Vorobeychik</a></span>
-              <br> AROW (ICCV'21) &ensp; &ensp;
-              <a href="https://openaccess.thecvf.com/content/ICCV2021W/AROW/html/Boloor_Can_Optical_Trojans_Assist_Adversarial_Perturbations_ICCVW_2021_paper.html" class="paper-link"><i class="fas fa-file-pdf mr-1"></i>Paper</a> 
-          </li>
-         
-        </ul>
-
+    <!-- Honors & Awards -->
+    <section class="section" id="honors">
+      <h2 class="section-heading">Honors &amp; Awards</h2>
+      <ul class="honors-list">
+        <li class="honor-entry"><span class="honor-year">2021</span><span>Princeton First Year Fellowship, Princeton University</span></li>
+        <li class="honor-entry"><span class="honor-year">2021</span><span>Research Excellence Award, Washington University in St. Louis</span></li>
+        <li class="honor-entry"><span class="honor-year">2021</span><span>AAMAS 2021 Student Scholarship</span></li>
+        <li class="honor-entry"><span class="honor-year">2020</span><span>Undergraduate Research Conference Travel Award, Washington University in St. Louis</span></li>
+        <li class="honor-entry"><span class="honor-year">2019&ndash;21</span><span>Member of Tau Beta Pi Association</span></li>
+      </ul>
     </section>
 
-    <hr class="m-0">
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Tong Wu</span>
+      <span>Design inspired by <a href="https://jeffdean.info/" target="_blank" rel="noopener noreferrer">Jeff Dean's</a> and <a href="https://jonbarron.info/" target="_blank" rel="noopener noreferrer">Jon Barron's</a> academic homepage templates.</span>
+    </footer>
+  </main>
 
-    <hr class="m-0">
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <section class="p-3 p-lg-5 d-flex align-items-center" id="Miscellaneous">
-      <div class="w-100">
-        <h2 class="mb-3 section-title">Miscellaneous</h2>
-        <ul class="list-unstyled">
-          <li class="mb-2 p-1 hover-shadow rounded publication-item">
-            <p class="lead mb-0" style="color: #2c3e50;">
-              <i class="fas fa-user-edit mr-2 text-primary"></i><strong>REVIEWING:</strong>
-              <ul class="mt-2 list-styled">
-                <li class="mb-1">ICLR'22,24,25; NeurIPS'22,23,24; ICML'23,24,25; CVPR'25; ECCV'24; WCAV'22,24,25; KDD'22;
-                  AAAI'21; S&P'21; IJCV.</li> 
-              </ul>
-            </p>
-          </li>
-          <li class="mb-2 p-1 hover-shadow rounded publication-item">
-            <p class="lead mb-0" style="color: #2c3e50;">
-              <i class="fas fa-chalkboard-teacher mr-2 text-primary"></i><strong>TEACHING EXPERIENCE:</strong>
-              <ul class="mt-2 list-styled">
-                <li class="mb-1">Information Security (Spring 2024), Princeton University.</li> 
-                <li class="mb-1">Teaching Assistant of Introduction to Machine Learning (Spring 2019, Fall 2019, Spring 2020, Spring 2021), Washington University in St. Louis.</li>
-              </ul>
-            </p>
-          </li>
-          <li class="p-1 hover-shadow rounded publication-item">
-            <p class="lead mb-0" style="color: #2c3e50;">
-              <i class="fas fa-award mr-2 text-primary"></i><strong>HONORS & AWARDS:</strong>
-            </p>
-            <ul class="mt-2 list-styled">
-              <li class="mb-1">Princeton First Year Fellowship, 2021</li>
-              <li class="mb-1">Research Excellence Award at Washington University, 2021</li>
-              <li class="mb-1">AAMAS 2021 Student Scholarship, 2021</li>
-              <li class="mb-1">Washington University Undergraduate Research Conference Travel Award, 2020</li>
-              <li>Member of Tau Beta Pi Association, 2019, 2020, 2021</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </section>
+  <script>
+    // Portrait fallback: optimized portrait.jpg -> original 1.png -> clean SVG monogram
+    (function setupPortraitFallback() {
+      const img = document.getElementById('portrait-img');
+      if (!img) return;
+      const fallbacks = [
+        'src/1.png',
+        'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">' +
+          '<rect width="220" height="220" fill="#eef2f6"/>' +
+          '<text x="110" y="126" text-anchor="middle" font-family="Lato,Inter,sans-serif" font-size="64" font-weight="600" fill="#1772d0">TW</text>' +
+          '</svg>'
+        )
+      ];
+      let step = 0;
+      img.addEventListener('error', function () {
+        if (step < fallbacks.length) {
+          img.src = fallbacks[step++];
+        }
+      });
+    })();
 
+    // Academic paper-style 176x118 SVG schematic figures (LaTeX/TikZ/Matplotlib aesthetic)
+    const THUMBNAILS = {
+      // 1. RobustRAG (SaTML 2026) — Isolate-then-Aggregate certified RAG pipeline
+      1: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RobustRAG isolate-then-aggregate diagram">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <defs><marker id="arr1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+            <g stroke="#222" stroke-width="0.8">
+              <rect x="8" y="14" width="26" height="14" fill="#eef4fa"/>
+              <rect x="8" y="34" width="26" height="14" fill="#eef4fa"/>
+              <rect x="8" y="54" width="26" height="14" fill="#fdecec" stroke="#b91c1c"/>
+              <rect x="8" y="74" width="26" height="14" fill="#eef4fa"/>
+            </g>
+            <g font-size="5.6" font-family="Georgia,Times,serif" text-anchor="middle" fill="#111">
+              <text x="21" y="23">p₁</text>
+              <text x="21" y="43">p₂</text>
+              <text x="21" y="63" fill="#b91c1c">p* (adv)</text>
+              <text x="21" y="83">pₖ</text>
+            </g>
+            <g fill="#fafafa" stroke="#222" stroke-width="0.8">
+              <rect x="52" y="14" width="30" height="14" rx="2"/>
+              <rect x="52" y="34" width="30" height="14" rx="2"/>
+              <rect x="52" y="54" width="30" height="14" rx="2" stroke="#b91c1c"/>
+              <rect x="52" y="74" width="30" height="14" rx="2"/>
+            </g>
+            <g font-size="5.5" font-family="Georgia,Times,serif" text-anchor="middle" fill="#222">
+              <text x="67" y="23">LLM(p₁)</text><text x="67" y="43">LLM(p₂)</text>
+              <text x="67" y="63" fill="#b91c1c">LLM(p*)</text><text x="67" y="83">LLM(pₖ)</text>
+            </g>
+            <rect x="102" y="34" width="30" height="34" rx="3" fill="#eef4fa" stroke="#1772d0" stroke-width="0.95"/>
+            <text x="117" y="49" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Secure</text>
+            <text x="117" y="58" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Agg.</text>
+            <rect x="145" y="42" width="23" height="18" rx="2" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.9"/>
+            <text x="156.5" y="53" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#1f6f1f">Cert.</text>
+            <g stroke="#222" stroke-width="0.75" marker-end="url(#arr1)">
+              <line x1="34" y1="21" x2="51" y2="21"/><line x1="34" y1="41" x2="51" y2="41"/>
+              <line x1="34" y1="61" x2="51" y2="61" stroke="#b91c1c"/><line x1="34" y1="81" x2="51" y2="81"/>
+              <line x1="82" y1="21" x2="101" y2="42"/><line x1="82" y1="41" x2="101" y2="48"/>
+              <line x1="82" y1="61" x2="101" y2="54" stroke="#b91c1c" stroke-dasharray="2,1.5"/><line x1="82" y1="81" x2="101" y2="60"/>
+              <line x1="132" y1="51" x2="144" y2="51"/>
+            </g>
+            <text x="88" y="108" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Isolate-then-Aggregate RAG</text>
+          </svg>`,
 
+      // 2. Proxy-Model Data Curation (ICLR 2026) — Fixed LR rank flip vs Tiny LR rank preservation
+      2: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proxy model learning rate rank preservation plot">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <line x1="88" y1="10" x2="88" y2="96" stroke="#ddd" stroke-width="0.7" stroke-dasharray="2,2"/>
+            <!-- Left: Fixed LR flips -->
+            <line x1="16" y1="20" x2="16" y2="84" stroke="#222" stroke-width="0.8"/>
+            <line x1="16" y1="84" x2="80" y2="84" stroke="#222" stroke-width="0.8"/>
+            <path d="M20,30 Q48,44 76,68" fill="none" stroke="#1f77b4" stroke-width="1.2"/>
+            <path d="M20,66 Q48,54 76,34" fill="none" stroke="#d62728" stroke-width="1.2" stroke-dasharray="3,1.5"/>
+            <circle cx="48" cy="49" r="2.2" fill="#d62728"/>
+            <text x="48" y="15" text-anchor="middle" font-size="6.3" font-family="Georgia,Times,serif" fill="#222">Fixed LR (Flip)</text>
+            <text x="48" y="94" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#555">Proxy &rarr; Target</text>
+            <!-- Right: Tiny LR preserves rank -->
+            <line x1="100" y1="20" x2="100" y2="84" stroke="#222" stroke-width="0.8"/>
+            <line x1="100" y1="84" x2="164" y2="84" stroke="#222" stroke-width="0.8"/>
+            <path d="M104,34 Q134,42 160,52" fill="none" stroke="#1f77b4" stroke-width="1.2"/>
+            <path d="M104,58 Q134,64 160,72" fill="none" stroke="#2ca02c" stroke-width="1.2"/>
+            <text x="132" y="15" text-anchor="middle" font-size="6.3" font-family="Georgia,Times,serif" fill="#1f6f1f">Reduced LR (Stable)</text>
+            <text x="132" y="94" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#555">Proxy &rarr; Target</text>
+            <text x="88" y="110" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Rank Stability Across Scales</text>
+          </svg>`,
 
+      // 3. ReliabilityRAG (NeurIPS 2025) — Weighted reliability graph / clique defense
+      3: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ReliabilityRAG graph-based weighted aggregation">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <defs><marker id="arr3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+            <!-- Agreement graph on left -->
+            <g stroke="#1772d0" stroke-width="0.9">
+              <line x1="34" y1="28" x2="66" y2="28"/><line x1="34" y1="28" x2="50" y2="54"/>
+              <line x1="66" y1="28" x2="50" y2="54"/><line x1="34" y1="28" x2="26" y2="68"/>
+              <line x1="50" y1="54" x2="26" y2="68"/>
+            </g>
+            <line x1="66" y1="28" x2="78" y2="74" stroke="#ccc" stroke-width="0.7" stroke-dasharray="2,2"/>
+            <g stroke="#222" stroke-width="0.8">
+              <circle cx="34" cy="28" r="8" fill="#eef4fa"/><circle cx="66" cy="28" r="7" fill="#eef4fa"/>
+              <circle cx="50" cy="54" r="7.5" fill="#eef4fa"/><circle cx="26" cy="68" r="6" fill="#eef4fa"/>
+              <circle cx="78" cy="74" r="6.5" fill="#fdecec" stroke="#b91c1c"/>
+            </g>
+            <g font-size="5.3" font-family="Georgia,Times,serif" text-anchor="middle" fill="#111">
+              <text x="34" y="30">w₁</text><text x="66" y="30">w₂</text>
+              <text x="50" y="56">w₃</text><text x="26" y="70">w₄</text>
+              <text x="78" y="76" fill="#b91c1c">adv</text>
+            </g>
+            <line x1="88" y1="48" x2="108" y2="48" stroke="#222" stroke-width="0.85" marker-end="url(#arr3)"/>
+            <rect x="110" y="31" width="54" height="34" rx="3" fill="#f6f8fa" stroke="#1772d0" stroke-width="0.9"/>
+            <text x="137" y="45" text-anchor="middle" font-size="6.2" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Max Weighted</text>
+            <text x="137" y="55" text-anchor="middle" font-size="6.2" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Indep. Set</text>
+            <text x="88" y="108" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Reliability-Weighted Web RAG</text>
+          </svg>`,
 
+      // 4. Inverse Scaling of Inference-Time Compute (2025) — Hidden vs Exposed CoT curves
+      4: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inference-time compute vs robustness curves for hidden and exposed reasoning">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <line x1="26" y1="14" x2="26" y2="88" stroke="#222" stroke-width="0.85"/>
+            <line x1="26" y1="88" x2="162" y2="88" stroke="#222" stroke-width="0.85"/>
+            <g stroke="#ececec" stroke-width="0.6" stroke-dasharray="1.5,1.5">
+              <line x1="26" y1="32" x2="162" y2="32"/><line x1="26" y1="51" x2="162" y2="51"/><line x1="26" y1="70" x2="162" y2="70"/>
+            </g>
+            <!-- Hidden CoT: robustness rises -->
+            <polyline points="32,62 66,50 104,38 154,26" fill="none" stroke="#1f77b4" stroke-width="1.4"/>
+            <g fill="#1f77b4"><circle cx="32" cy="62" r="2"/><circle cx="66" cy="50" r="2"/><circle cx="104" cy="38" r="2"/><circle cx="154" cy="26" r="2"/></g>
+            <!-- Exposed CoT: inverse scaling drops -->
+            <polyline points="32,56 66,64 104,72 154,82" fill="none" stroke="#d62728" stroke-width="1.4" stroke-dasharray="3,1.8"/>
+            <g fill="#d62728"><rect x="30" y="54" width="4" height="4"/><rect x="64" y="62" width="4" height="4"/><rect x="102" y="70" width="4" height="4"/><rect x="152" y="80" width="4" height="4"/></g>
+            <text x="154" y="21" text-anchor="end" font-size="5.8" font-family="Georgia,Times,serif" fill="#1f77b4">Hidden CoT (+)</text>
+            <text x="154" y="76" text-anchor="end" font-size="5.8" font-family="Georgia,Times,serif" fill="#d62728">Exposed CoT (Inverse)</text>
+            <text x="12" y="52" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#333" transform="rotate(-90 12 52)">Robustness</text>
+            <text x="94" y="100" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#333">Inference-Time Compute (Tokens)</text>
+            <text x="88" y="112" text-anchor="middle" font-size="6.2" font-family="Georgia,Times,serif" fill="#555">Inverse Scaling Law</text>
+          </svg>`,
 
+      // 5. Thinking Intervention (2025) — Steering <think> trajectory
+      5: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thinking Intervention steering intermediate reasoning tokens">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <defs><marker id="arr5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+            <rect x="8" y="28" width="32" height="18" rx="2" fill="#f6f8fa" stroke="#222" stroke-width="0.8"/>
+            <text x="24" y="39" text-anchor="middle" font-size="6" font-family="monospace" fill="#111">&lt;think&gt;</text>
+            <rect x="52" y="26" width="44" height="22" rx="2" fill="#eef4fa" stroke="#1772d0" stroke-width="1"/>
+            <text x="74" y="36" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Intervene</text>
+            <text x="74" y="44" text-anchor="middle" font-size="5.2" font-family="monospace" fill="#1258a3">t_steer</text>
+            <rect x="114" y="16" width="52" height="16" rx="2" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.9"/>
+            <text x="140" y="26" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1f6f1f">Aligned Path</text>
+            <rect x="114" y="54" width="52" height="16" rx="2" fill="#fdecec" stroke="#b91c1c" stroke-width="0.8" stroke-dasharray="2.5,1.5"/>
+            <text x="140" y="64" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#b91c1c">Unsafe Drift</text>
+            <g stroke="#222" stroke-width="0.85" marker-end="url(#arr5)">
+              <line x1="40" y1="37" x2="51" y2="37"/>
+              <path d="M96,35 C104,35 104,24 113,24" fill="none" stroke="#2ca02c"/>
+              <path d="M96,41 C104,41 104,62 113,62" fill="none" stroke="#b91c1c" stroke-dasharray="2,2"/>
+            </g>
+            <line x1="74" y1="68" x2="74" y2="50" stroke="#1772d0" stroke-width="0.9" marker-end="url(#arr5)"/>
+            <text x="74" y="77" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1258a3">Safety / Hierarchy Cue</text>
+            <text x="88" y="106" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Thinking Intervention</text>
+          </svg>`,
 
+      // 6. Task Shield (ACL 2025) — Agent action alignment shield
+      6: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Task Shield verifying agent tool calls against user goal">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <defs><marker id="arr6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+            <rect x="8" y="16" width="44" height="16" rx="2" fill="#eef4fa" stroke="#1772d0" stroke-width="0.85"/>
+            <text x="30" y="26" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1258a3">User Task G</text>
+            <rect x="8" y="56" width="44" height="16" rx="2" fill="#fdecec" stroke="#b91c1c" stroke-width="0.85"/>
+            <text x="30" y="66" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#b91c1c">Injected Tool</text>
+            <!-- Shield polygon -->
+            <path d="M90,18 L114,25 L114,48 C114,62 102,72 90,78 C78,72 66,62 66,48 L66,25 Z" fill="#f6f8fa" stroke="#1772d0" stroke-width="1"/>
+            <text x="90" y="45" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Task</text>
+            <text x="90" y="54" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Shield</text>
+            <rect x="130" y="26" width="38" height="15" rx="2" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.85"/>
+            <text x="149" y="35.5" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#1f6f1f">Allow aₜ</text>
+            <rect x="130" y="54" width="38" height="15" rx="2" fill="#fdecec" stroke="#b91c1c" stroke-width="0.85"/>
+            <text x="149" y="63.5" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#b91c1c">Block a*</text>
+            <g stroke="#222" stroke-width="0.8" marker-end="url(#arr6)">
+              <line x1="52" y1="24" x2="65" y2="33"/>
+              <line x1="52" y1="64" x2="65" y2="55" stroke="#b91c1c"/>
+              <line x1="114" y1="36" x2="129" y2="34" stroke="#2ca02c"/>
+              <line x1="114" y1="54" x2="129" y2="61" stroke="#b91c1c" stroke-dasharray="2,1.5"/>
+            </g>
+            <text x="88" y="106" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Task-Aligned Action Verification</text>
+          </svg>`,
 
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+      // 7. ISE (ICLR 2025) — Instructional Segment Embedding added to Token + Pos embeddings
+      7: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Instructional Segment Embedding architecture">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <!-- Token row -->
+            <g font-size="5.4" font-family="Georgia,Times,serif" text-anchor="middle">
+              <rect x="14" y="68" width="44" height="14" fill="#eef4fa" stroke="#1772d0" stroke-width="0.8"/>
+              <text x="36" y="77" fill="#1258a3">Sys Tokens</text>
+              <rect x="64" y="68" width="44" height="14" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.8"/>
+              <text x="86" y="77" fill="#1f6f1f">User Tokens</text>
+              <rect x="114" y="68" width="48" height="14" fill="#fdecec" stroke="#b91c1c" stroke-width="0.8"/>
+              <text x="138" y="77" fill="#b91c1c">Data Tokens</text>
+            </g>
+            <!-- Segment embeddings -->
+            <g font-size="5.5" font-family="monospace" text-anchor="middle">
+              <rect x="14" y="42" width="44" height="14" fill="#dbeafe" stroke="#1772d0" stroke-width="0.9"/>
+              <text x="36" y="51" fill="#1258a3">E_sys</text>
+              <rect x="64" y="42" width="44" height="14" fill="#dcfce7" stroke="#2ca02c" stroke-width="0.9"/>
+              <text x="86" y="51" fill="#1f6f1f">E_usr</text>
+              <rect x="114" y="42" width="48" height="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.9"/>
+              <text x="138" y="51" fill="#b91c1c">E_data</text>
+            </g>
+            <g font-size="8" font-family="Georgia,Times,serif" text-anchor="middle" fill="#333">
+              <text x="36" y="65">+</text><text x="86" y="65">+</text><text x="138" y="65">+</text>
+            </g>
+            <!-- Transformer block -->
+            <rect x="14" y="13" width="148" height="18" rx="3" fill="#f6f8fa" stroke="#222" stroke-width="0.85"/>
+            <text x="88" y="24.5" text-anchor="middle" font-size="6.4" font-family="Georgia,Times,serif" fill="#111">Transformer Layers (Privilege-Aware)</text>
+            <g stroke="#444" stroke-width="0.75">
+              <line x1="36" y1="42" x2="36" y2="32"/><line x1="86" y1="42" x2="86" y2="32"/><line x1="138" y1="42" x2="138" y2="32"/>
+            </g>
+            <text x="88" y="104" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Instructional Segment Embeddings</text>
+          </svg>`,
 
-  <!-- Plugin JavaScript -->
-  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+      // 8. GREATS (NeurIPS 2024 Spotlight) — Online greedy gradient alignment batch selection
+      8: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GREATS online greedy gradient alignment selection">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <defs><marker id="arr8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+            <!-- Candidate batch grid -->
+            <text x="34" y="16" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#333">Candidate Pool</text>
+            <g stroke="#555" stroke-width="0.6">
+              <rect x="12" y="22" width="12" height="12" fill="#1772d0"/><rect x="28" y="22" width="12" height="12" fill="#eee"/>
+              <rect x="44" y="22" width="12" height="12" fill="#1772d0"/>
+              <rect x="12" y="38" width="12" height="12" fill="#eee"/><rect x="28" y="38" width="12" height="12" fill="#1772d0"/>
+              <rect x="44" y="38" width="12" height="12" fill="#eee"/>
+              <rect x="12" y="54" width="12" height="12" fill="#eee"/><rect x="28" y="54" width="12" height="12" fill="#eee"/>
+              <rect x="44" y="54" width="12" height="12" fill="#1772d0"/>
+            </g>
+            <!-- Gradient alignment box -->
+            <rect x="74" y="28" width="42" height="32" rx="3" fill="#eef4fa" stroke="#1772d0" stroke-width="0.9"/>
+            <text x="95" y="42" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#1258a3">&lt;&nabla;Lₜ, &nabla;Lᵥ&gt;</text>
+            <text x="95" y="52" text-anchor="middle" font-size="5.3" font-family="Georgia,Times,serif" fill="#333">Greedy Top-b</text>
+            <!-- Loss curve -->
+            <line x1="128" y1="22" x2="128" y2="70" stroke="#222" stroke-width="0.75"/>
+            <line x1="128" y1="70" x2="166" y2="70" stroke="#222" stroke-width="0.75"/>
+            <path d="M130,28 Q145,42 164,46" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="2,1.5"/>
+            <path d="M130,28 Q142,56 164,64" fill="none" stroke="#1772d0" stroke-width="1.3"/>
+            <g stroke="#222" stroke-width="0.8" marker-end="url(#arr8)">
+              <line x1="59" y1="44" x2="73" y2="44"/><line x1="116" y1="44" x2="126" y2="44"/>
+            </g>
+            <text x="88" y="102" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Online Greedy Data Selection</text>
+          </svg>`,
 
-  <!-- Custom scripts for this template -->
-  <script src="js/resume.min.js"></script>
+      // 9. Beyond Single Attack Types (2024) — Multi-threat intersection radar / polygon
+      9: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-threat robustness radar chart">
+            <rect width="176" height="118" fill="#ffffff"/>
+            <g stroke="#ddd" stroke-width="0.6" fill="none">
+              <polygon points="88,18 124,39 124,75 88,92 52,75 52,39"/>
+              <polygon points="88,32 112,46 112,68 88,80 64,68 64,46"/>
+              <line x1="88" y1="18" x2="88" y2="92"/><line x1="52" y1="39" x2="124" y2="75"/><line x1="124" y1="39" x2="52" y2="75"/>
+            </g>
+            <!-- Single-attack defense (spiky) -->
+            <polygon points="88,20 100,50 96,60 88,63 78,61 76,48" fill="rgba(214,39,40,0.14)" stroke="#d62728" stroke-width="1" stroke-dasharray="2.5,1.5"/>
+            <!-- Multi-attack defense (balanced) -->
+            <polygon points="88,28 115,43 114,70 88,82 62,70 61,43" fill="rgba(23,114,208,0.14)" stroke="#1772d0" stroke-width="1.2"/>
+            <g font-size="5.5" font-family="Georgia,Times,serif" fill="#222" text-anchor="middle">
+              <text x="88" y="13">ℓ∞</text><text x="137" y="40">Patch</text><text x="138" y="78">Poison</text>
+              <text x="88" y="102">Privacy</text><text x="38" y="78">Shift</text><text x="39" y="40">ℓ₂</text>
+            </g>
+            <text x="88" y="113" text-anchor="middle" font-size="6.2" font-family="Georgia,Times,serif" fill="#444">Multi-Attack Robustness</text>
+          </svg>`,
 
+      // 10. PatchCURE (USENIX Security 2024) — Small receptive field + ViT patch defense
+      10: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PatchCURE small receptive field architecture">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <defs><marker id="arr10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+             <!-- Image grid with red adversarial patch -->
+             <g stroke="#999" stroke-width="0.5" fill="#f8f9fa">
+               <rect x="12" y="24" width="12" height="12"/><rect x="24" y="24" width="12" height="12"/><rect x="36" y="24" width="12" height="12"/>
+               <rect x="12" y="36" width="12" height="12"/><rect x="24" y="36" width="12" height="12" fill="#d62728" stroke="#b91c1c"/><rect x="36" y="36" width="12" height="12"/>
+               <rect x="12" y="48" width="12" height="12"/><rect x="24" y="48" width="12" height="12"/><rect x="36" y="48" width="12" height="12"/>
+             </g>
+             <rect x="64" y="24" width="38" height="36" rx="2" fill="#eef4fa" stroke="#1772d0" stroke-width="0.9"/>
+             <text x="83" y="40" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">Small-RF</text>
+             <text x="83" y="49" text-anchor="middle" font-size="5.3" font-family="Georgia,Times,serif" fill="#333">Backbone</text>
+             <rect x="118" y="28" width="44" height="28" rx="2" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.9"/>
+             <text x="140" y="40" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#1f6f1f" font-weight="700">Secure Agg</text>
+             <text x="140" y="49" text-anchor="middle" font-size="5.2" font-family="Georgia,Times,serif" fill="#1f6f1f">Cert. Acc ↑</text>
+             <g stroke="#222" stroke-width="0.8" marker-end="url(#arr10)">
+               <line x1="50" y1="42" x2="63" y2="42"/><line x1="102" y1="42" x2="117" y2="42"/>
+             </g>
+             <text x="88" y="102" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">PatchCURE Certified Defense</text>
+           </svg>`,
+
+      // 11. DP-ICL (ICLR 2024) — Disjoint private demo partitions + noisy consensus
+      11: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DP-ICL private ensemble in-context learning">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <defs><marker id="arr11" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+             <g fill="#f6f8fa" stroke="#222" stroke-width="0.8">
+               <rect x="10" y="15" width="38" height="16" rx="2"/><rect x="10" y="38" width="38" height="16" rx="2"/><rect x="10" y="61" width="38" height="16" rx="2"/>
+             </g>
+             <g font-size="5.6" font-family="Georgia,Times,serif" text-anchor="middle" fill="#111">
+               <text x="29" y="25">D₁ + q</text><text x="29" y="48">D₂ + q</text><text x="29" y="71">Dₘ + q</text>
+             </g>
+             <g fill="#eef4fa" stroke="#1772d0" stroke-width="0.85">
+               <rect x="64" y="15" width="24" height="16" rx="2"/><rect x="64" y="38" width="24" height="16" rx="2"/><rect x="64" y="61" width="24" height="16" rx="2"/>
+             </g>
+             <g font-size="5.5" font-family="Georgia,Times,serif" text-anchor="middle" fill="#1258a3">
+               <text x="76" y="25">LLM</text><text x="76" y="48">LLM</text><text x="76" y="71">LLM</text>
+             </g>
+             <rect x="106" y="32" width="56" height="28" rx="3" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.9"/>
+             <text x="134" y="44" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1f6f1f" font-weight="700">Noisy Vote</text>
+             <text x="134" y="53" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#1f6f1f">(&epsilon;, &delta;)-DP</text>
+             <g stroke="#222" stroke-width="0.75" marker-end="url(#arr11)">
+               <line x1="48" y1="23" x2="63" y2="23"/><line x1="48" y1="46" x2="63" y2="46"/><line x1="48" y1="69" x2="63" y2="69"/>
+               <line x1="88" y1="23" x2="105" y2="40"/><line x1="88" y1="46" x2="105" y2="46"/><line x1="88" y1="69" x2="105" y2="52"/>
+             </g>
+             <text x="88" y="104" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Differentially Private ICL</text>
+           </svg>`,
+
+      // 12. Tight Privacy Accounting (NeurIPS 2023) — Tighter epsilon bound curve
+      12: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tight privacy accounting epsilon bound comparison">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <line x1="26" y1="14" x2="26" y2="86" stroke="#222" stroke-width="0.85"/>
+             <line x1="26" y1="86" x2="160" y2="86" stroke="#222" stroke-width="0.85"/>
+             <path d="M30,80 Q80,45 154,18" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="3,2"/>
+             <path d="M30,80 Q90,62 154,42" fill="none" stroke="#1772d0" stroke-width="1.4"/>
+             <path d="M30,80 Q90,62 154,42 L154,18 Q80,45 30,80 Z" fill="rgba(23,114,208,0.08)"/>
+             <text x="148" y="20" text-anchor="end" font-size="5.6" font-family="Georgia,Times,serif" fill="#666">Standard Bound</text>
+             <text x="155" y="67" text-anchor="end" font-size="5.6" font-family="Georgia,Times,serif" fill="#1772d0" font-weight="700">Randomized (Tighter)</text>
+             <text x="13" y="50" text-anchor="middle" font-size="7" font-style="italic" font-family="Georgia,Times,serif" fill="#222" transform="rotate(-90 13 50)">&epsilon;</text>
+             <text x="93" y="98" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#333">Composition Steps T</text>
+             <text x="88" y="111" text-anchor="middle" font-size="6.2" font-family="Georgia,Times,serif" fill="#555">Tight Privacy Accounting</text>
+           </svg>`,
+
+      // 13. Adversarial Risks of Test-Time Adaptation (ICML 2023) — Malicious test batch shifting BN stats
+      13: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Test-time adaptation batch norm poisoning diagram">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <defs><marker id="arr13" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+             <rect x="10" y="24" width="44" height="42" rx="2" fill="#f6f8fa" stroke="#222" stroke-width="0.8"/>
+             <text x="32" y="34" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#222">Test Batch</text>
+             <circle cx="22" cy="46" r="4" fill="#eef4fa" stroke="#1772d0" stroke-width="0.8"/>
+             <circle cx="34" cy="46" r="4" fill="#eef4fa" stroke="#1772d0" stroke-width="0.8"/>
+             <circle cx="44" cy="46" r="4" fill="#fdecec" stroke="#b91c1c" stroke-width="0.9"/>
+             <text x="32" y="60" text-anchor="middle" font-size="5" font-family="Georgia,Times,serif" fill="#b91c1c">+ adv x*</text>
+             <rect x="68" y="28" width="42" height="34" rx="3" fill="#fff7ed" stroke="#f09228" stroke-width="0.9"/>
+             <text x="89" y="43" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#9a4e00" font-weight="700">TTA Update</text>
+             <text x="89" y="53" text-anchor="middle" font-size="5.3" font-family="Georgia,Times,serif" fill="#9a4e00">&mu;, &sigma; Shift</text>
+             <rect x="124" y="30" width="42" height="30" rx="2" fill="#fdecec" stroke="#b91c1c" stroke-width="0.9"/>
+             <text x="145" y="43" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#b91c1c">Benign x</text>
+             <text x="145" y="53" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#b91c1c">Misclassified</text>
+             <g stroke="#222" stroke-width="0.8" marker-end="url(#arr13)">
+               <line x1="54" y1="45" x2="67" y2="45"/><line x1="110" y1="45" x2="123" y2="45"/>
+             </g>
+             <text x="88" y="102" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Adversarial Test-Time Adaptation</text>
+           </svg>`,
+
+      // 14. Proactive Backdoor Poison Detection (USENIX Security 2023) — Confusion training separating poisons
+      14: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proactive backdoor poison detection separation">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <rect x="16" y="14" width="144" height="74" fill="#fff" stroke="#333" stroke-width="0.8"/>
+             <!-- Separating hyperplane -->
+             <line x1="94" y1="14" x2="94" y2="88" stroke="#1772d0" stroke-width="1" stroke-dasharray="3,2"/>
+             <!-- Clean cluster -->
+             <g fill="#2ca02c">
+               <circle cx="36" cy="34" r="2.3"/><circle cx="48" cy="44" r="2.3"/><circle cx="38" cy="58" r="2.3"/>
+               <circle cx="58" cy="32" r="2.3"/><circle cx="64" cy="54" r="2.3"/><circle cx="50" cy="68" r="2.3"/><circle cx="72" cy="42" r="2.3"/>
+             </g>
+             <!-- Poison cluster -->
+             <g fill="#d62728">
+               <rect x="114" y="34" width="4.4" height="4.4"/><rect x="128" y="42" width="4.4" height="4.4"/>
+               <rect x="118" y="54" width="4.4" height="4.4"/><rect x="136" y="56" width="4.4" height="4.4"/>
+               <rect x="124" y="66" width="4.4" height="4.4"/>
+             </g>
+             <text x="54" y="25" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1f6f1f">Clean Samples</text>
+             <text x="128" y="25" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#b91c1c">Detected Poisons</text>
+             <text x="88" y="104" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Fight Poison With Poison</text>
+           </svg>`,
+
+      // 15. Certifiably Robust Perception Survey (VehicleSec 2023) — Taxonomy / Pareto frontier
+      15: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Certified adversarial patch defense taxonomy">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <line x1="26" y1="14" x2="26" y2="86" stroke="#222" stroke-width="0.8"/>
+             <line x1="26" y1="86" x2="160" y2="86" stroke="#222" stroke-width="0.8"/>
+             <path d="M40,26 Q84,32 146,72" fill="none" stroke="#1772d0" stroke-width="1" stroke-dasharray="2.5,2"/>
+             <g fill="#1772d0"><circle cx="44" cy="28" r="2.6"/><circle cx="78" cy="36" r="2.6"/><circle cx="114" cy="52" r="2.6"/><circle cx="144" cy="70" r="2.6"/></g>
+             <g font-size="5.2" font-family="Georgia,Times,serif" fill="#333">
+               <text x="50" y="26">PG</text><text x="84" y="34">PC</text><text x="120" y="50">ViP</text><text x="134" y="81">DRS</text>
+             </g>
+             <text x="12" y="50" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#333" transform="rotate(-90 12 50)">Cert. Acc</text>
+             <text x="93" y="98" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#333">Clean Utility / Speed</text>
+             <text x="88" y="111" text-anchor="middle" font-size="6.2" font-family="Georgia,Times,serif" fill="#555">Patch Defense Survey</text>
+           </svg>`,
+
+      // 16. Rotation Backdoor (AISec 2022) — Physical rotation trigger
+      16: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotation transformation backdoor trigger">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <defs><marker id="arr16" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#1772d0"/></marker></defs>
+             <rect x="22" y="28" width="32" height="32" fill="#eef4fa" stroke="#222" stroke-width="0.85"/>
+             <text x="38" y="47" text-anchor="middle" font-size="7" font-family="Georgia,Times,serif" fill="#111">0&deg;</text>
+             <path d="M64,34 A22,22 0 0,1 102,34" fill="none" stroke="#1772d0" stroke-width="1" marker-end="url(#arr16)"/>
+             <text x="83" y="23" text-anchor="middle" font-size="6.2" font-style="italic" font-family="Georgia,Times,serif" fill="#1258a3">Rotate &theta;</text>
+             <g transform="translate(132 44) rotate(22)">
+               <rect x="-16" y="-16" width="32" height="32" fill="#fdecec" stroke="#b91c1c" stroke-width="0.9"/>
+               <text x="0" y="3" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#b91c1c">y_t</text>
+             </g>
+             <text x="38" y="76" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#444">Benign y</text>
+             <text x="132" y="76" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#b91c1c">Target y_t</text>
+             <text x="88" y="104" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Rotation Backdoor Trigger</text>
+           </svg>`,
+
+      // 17. Deep Sensor Fusion Robustness (WACV 2022) — Camera + LiDAR fusion under attack
+      17: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Camera and LiDAR sensor fusion robustness">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <defs><marker id="arr17" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+             <rect x="12" y="18" width="44" height="18" rx="2" fill="#eef4fa" stroke="#1772d0" stroke-width="0.85"/>
+             <text x="34" y="29" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#1258a3">RGB Cam</text>
+             <rect x="12" y="54" width="44" height="18" rx="2" fill="#fdecec" stroke="#b91c1c" stroke-width="0.85"/>
+             <text x="34" y="65" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#b91c1c">LiDAR + &delta;</text>
+             <rect x="78" y="32" width="38" height="26" rx="3" fill="#f6f8fa" stroke="#222" stroke-width="0.9"/>
+             <text x="97" y="44" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#111" font-weight="700">Fusion</text>
+             <text x="97" y="53" text-anchor="middle" font-size="5.3" font-family="Georgia,Times,serif" fill="#444">Net</text>
+             <rect x="132" y="36" width="32" height="18" rx="2" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.85"/>
+             <text x="148" y="47" text-anchor="middle" font-size="5.8" font-family="Georgia,Times,serif" fill="#1f6f1f">Pred y</text>
+             <g stroke="#222" stroke-width="0.8" marker-end="url(#arr17)">
+               <line x1="56" y1="27" x2="77" y2="40"/><line x1="56" y1="63" x2="77" y2="50" stroke="#b91c1c"/><line x1="116" y1="45" x2="131" y2="45"/>
+             </g>
+             <text x="88" y="104" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Deep Sensor Fusion Robustness</text>
+           </svg>`,
+
+      // 18. Optical Trojans (ICCVW AROW 2021) — Lens distortion + perturbation
+      18: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Optical trojan lens and adversarial perturbation">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <rect x="14" y="28" width="28" height="34" fill="#f6f8fa" stroke="#222" stroke-width="0.8"/>
+             <text x="28" y="47" text-anchor="middle" font-size="6" font-family="Georgia,Times,serif" fill="#222">Scene</text>
+             <!-- Optical lens -->
+             <ellipse cx="78" cy="45" rx="8" ry="26" fill="#eef4fa" stroke="#1772d0" stroke-width="0.9"/>
+             <text x="78" y="81" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#1258a3">Optical Trojan</text>
+             <!-- Light rays -->
+             <g stroke="#f09228" stroke-width="0.85">
+               <line x1="42" y1="34" x2="72" y2="30"/><line x1="72" y1="30" x2="122" y2="42"/>
+               <line x1="42" y1="45" x2="70" y2="45"/><line x1="86" y1="45" x2="122" y2="45"/>
+               <line x1="42" y1="56" x2="72" y2="60"/><line x1="72" y1="60" x2="122" y2="48"/>
+             </g>
+             <rect x="122" y="28" width="38" height="34" rx="2" fill="#fdecec" stroke="#b91c1c" stroke-width="0.85"/>
+             <text x="141" y="43" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#b91c1c">Sensor +</text>
+             <text x="141" y="52" text-anchor="middle" font-size="5.6" font-family="Georgia,Times,serif" fill="#b91c1c">CNN</text>
+             <text x="88" y="106" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Optical Trojan Perturbations</text>
+           </svg>`,
+
+      // 19. US Patent (2021) — Physical Attack Defense Patent Schematic
+      19: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="US Patent physical defense system schematic">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <rect x="14" y="14" width="148" height="76" fill="#fafafa" stroke="#444" stroke-width="0.8" stroke-dasharray="3,2"/>
+             <text x="88" y="26" text-anchor="middle" font-size="5.8" font-family="monospace" fill="#555">US20210300433A1</text>
+             <rect x="24" y="38" width="38" height="24" fill="#fff" stroke="#222" stroke-width="0.8"/>
+             <text x="43" y="52" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#111">Patch Gen</text>
+             <rect x="74" y="38" width="38" height="24" fill="#eef4fa" stroke="#1772d0" stroke-width="0.85"/>
+             <text x="93" y="52" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#1258a3">ROA Train</text>
+             <rect x="124" y="38" width="30" height="24" fill="#edf7ed" stroke="#2ca02c" stroke-width="0.85"/>
+             <text x="139" y="52" text-anchor="middle" font-size="5.5" font-family="Georgia,Times,serif" fill="#1f6f1f">f_rob</text>
+             <g stroke="#222" stroke-width="0.8">
+               <line x1="62" y1="50" x2="74" y2="50"/><line x1="112" y1="50" x2="124" y2="50"/>
+             </g>
+             <text x="88" y="106" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Physical Defense System Patent</text>
+           </svg>`,
+
+      // 20. Physically Realizable Attacks (ICLR 2020 Spotlight) — Rectangular Occlusion Attacks (DOA)
+      20: `<svg viewBox="0 0 176 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Defense against Occlusion Attacks on stop sign">
+             <rect width="176" height="118" fill="#ffffff"/>
+             <defs><marker id="arr20" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#222"/></marker></defs>
+             <!-- Stop sign octagon -->
+             <polygon points="34,20 52,20 64,32 64,50 52,62 34,62 22,50 22,32" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+             <text x="43" y="44" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#b91c1c" font-weight="700">STOP</text>
+             <!-- Rectangular occlusion sticker -->
+             <rect x="28" y="25" width="16" height="10" fill="#222" stroke="#f09228" stroke-width="0.8"/>
+             <line x1="72" y1="41" x2="94" y2="41" stroke="#222" stroke-width="0.85" marker-end="url(#arr20)"/>
+             <rect x="96" y="22" width="64" height="38" rx="3" fill="#eef4fa" stroke="#1772d0" stroke-width="0.9"/>
+             <text x="128" y="38" text-anchor="middle" font-size="6.2" font-family="Georgia,Times,serif" fill="#1258a3" font-weight="700">DOA</text>
+             <text x="128" y="49" text-anchor="middle" font-size="5.4" font-family="Georgia,Times,serif" fill="#333">Adversarial Training</text>
+             <text x="88" y="102" text-anchor="middle" font-size="6.5" font-family="Georgia,Times,serif" fill="#333">Defense Against Physical Attacks</text>
+           </svg>`
+    };
+
+    // Publications dataset (20 items, synced with homepage & Google Scholar)
+    const PAPERS = [
+      {
+        id: 1,
+        rank: 1,
+        title: 'Certifiably Robust RAG against Retrieval Corruption',
+        authors: 'Chong Xiang*, **Tong Wu***, Zexuan Zhong, David Wagner, Danqi Chen, Prateek Mittal',
+        venue: 'IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)',
+        year: 2026,
+        category: 'LLM Safety and Security',
+        selected: true,
+        award: '',
+        url: 'https://arxiv.org/abs/2405.15556',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2405.15556' },
+          { label: 'code', href: 'https://github.com/inspire-group/RobustRAG' }
+        ],
+        summary: 'Introduces RobustRAG, the first defense framework providing certifiable robustness guarantees for Retrieval-Augmented Generation against corpus poisoning and retrieval corruption. Uses an isolate-then-aggregate pipeline with secure keyword and decoding aggregation so response quality remains provably bounded even when a fraction of retrieved passages are adversarially manipulated.',
+        bibtex: `@inproceedings{xiang2026certifiably,\n  title={Certifiably Robust RAG against Retrieval Corruption},\n  author={Xiang, Chong and Wu, Tong and Zhong, Zexuan and Wagner, David and Chen, Danqi and Mittal, Prateek},\n  booktitle={IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)},\n  year={2026}\n}`
+      },
+      {
+        id: 2,
+        rank: 9,
+        title: 'Can Small Training Runs Reliably Guide Data Curation? Rethinking Proxy-Model Practice',
+        authors: 'Jiachen T. Wang, **Tong Wu**, Kaifeng Lyu, James Zou, Dawn Song, Ruoxi Jia, Prateek Mittal',
+        venue: 'International Conference on Learning Representations (ICLR)',
+        year: 2026,
+        category: 'Privacy & Data',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2512.24503',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2512.24503' }
+        ],
+        summary: 'Demonstrates that comparing LLM pretraining data recipes with small proxy models under a single fixed hyperparameter setting is fragile and frequently flips rankings relative to full-scale tuned runs. Proves theoretically and validates across 23 data recipes that using reduced learning rates in proxy runs reliably preserves dataset ordering across scales without expensive per-recipe tuning.',
+        bibtex: `@inproceedings{wang2026small,\n  title={Can Small Training Runs Reliably Guide Data Curation? Rethinking Proxy-Model Practice},\n  author={Wang, Jiachen T and Wu, Tong and Lyu, Kaifeng and Zou, James and Song, Dawn and Jia, Ruoxi and Mittal, Prateek},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2026}\n}`
+      },
+      {
+        id: 3,
+        rank: 10,
+        title: 'ReliabilityRAG: Effective and Provably Robust Defense for RAG-based Web-Search',
+        authors: 'Zeyu Shen, Basileal Imana, **Tong Wu**, Chong Xiang, Prateek Mittal, Aleksandra Korolova',
+        venue: 'Advances in Neural Information Processing Systems (NeurIPS)',
+        year: 2025,
+        category: 'LLM Safety and Security',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2509.23519',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2509.23519' },
+          { label: 'code', href: 'https://github.com/zeyushen-yo/ReliabilityRAG' }
+        ],
+        summary: 'Develops an effective and provably robust defense for web-search-backed RAG systems against injected misinformation and prompt injections. Combines passage-level consistency graphs with reliability-weighted aggregation to maintain strong accuracy and formal robustness guarantees under realistic web retrieval corruption.',
+        bibtex: `@inproceedings{shen2025reliabilityrag,\n  title={ReliabilityRAG: Effective and Provably Robust Defense for RAG-based Web-Search},\n  author={Shen, Zeyu and Imana, Basileal and Wu, Tong and Xiang, Chong and Mittal, Prateek and Korolova, Aleksandra},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  year={2025}\n}`
+      },
+      {
+        id: 4,
+        rank: 2,
+        title: 'Does More Inference-Time Compute Really Help Robustness?',
+        authors: '**Tong Wu**, Chong Xiang, Jiachen T. Wang, Weichen Yu, Chawin Sitawarin, Vikash Sehwag, Prateek Mittal',
+        venue: 'arXiv:2507.15974 (Preprint)',
+        year: 2025,
+        category: 'LLM Safety and Security',
+        selected: true,
+        award: '',
+        url: 'https://arxiv.org/abs/2507.15974',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2507.15974' },
+          { label: 'pdf', href: 'src/TTC_for_Robustness.pdf' }
+        ],
+        summary: 'Systematically examines how inference-time scaling affects adversarial robustness in open-source reasoning LLMs. Shows that while scaling compute helps when intermediate reasoning is hidden, exposing intermediate chains of thought reveals an inverse scaling law in which longer reasoning consistently reduces robustness.',
+        bibtex: `@article{wu2025does,\n  title={Does More Inference-Time Compute Really Help Robustness?},\n  author={Wu, Tong and Xiang, Chong and Wang, Jiachen T and Yu, Weichen and Sitawarin, Chawin and Sehwag, Vikash and Mittal, Prateek},\n  journal={arXiv preprint arXiv:2507.15974},\n  year={2025}\n}`
+      },
+      {
+        id: 5,
+        rank: 3,
+        title: 'Effectively Controlling Reasoning Models through Thinking Intervention',
+        authors: '**Tong Wu**, Chong Xiang, Jiachen T. Wang, G. Edward Suh, Prateek Mittal',
+        venue: 'arXiv:2503.24370 (Preprint)',
+        year: 2025,
+        category: 'LLM Safety and Security',
+        selected: true,
+        award: '',
+        url: 'https://arxiv.org/abs/2503.24370',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2503.24370' }
+        ],
+        summary: 'Introduces Thinking Intervention, a lightweight paradigm that explicitly guides and steers the intermediate thinking tokens of reasoning models during generation. Substantially improves instruction hierarchy adherence, safety alignment, and controllable reasoning across open-source reasoning LLMs without retraining.',
+        bibtex: `@article{wu2025effectively,\n  title={Effectively Controlling Reasoning Models through Thinking Intervention},\n  author={Wu, Tong and Xiang, Chong and Wang, Jiachen T and Suh, G Edward and Mittal, Prateek},\n  journal={arXiv preprint arXiv:2503.24370},\n  year={2025}\n}`
+      },
+      {
+        id: 6,
+        rank: 6,
+        title: 'The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents',
+        authors: 'Feiran Jia, **Tong Wu**, Xin Qin, Anna Squicciarini',
+        venue: 'Annual Meeting of the Association for Computational Linguistics (ACL Main)',
+        year: 2025,
+        category: 'LLM Safety and Security',
+        selected: true,
+        award: '',
+        url: 'https://arxiv.org/abs/2412.16682',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2412.16682' }
+        ],
+        summary: 'Proposes Task Shield, a verification mechanism that checks whether every action generated by an LLM agent aligns with the user\'s original task objective before execution. Effectively mitigates indirect prompt injection attacks in tool-using agents while preserving high benign task utility.',
+        bibtex: `@inproceedings{jia2025task,\n  title={The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents},\n  author={Jia, Feiran and Wu, Tong and Qin, Xin and Squicciarini, Anna},\n  booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)},\n  year={2025}\n}`
+      },
+      {
+        id: 7,
+        rank: 4,
+        title: 'Instructional Segment Embedding: Improving LLM Safety with Instruction Hierarchy',
+        authors: '**Tong Wu**, Shujian Zhang, Kaiqiang Song, Silei Xu, Sanqiang Zhao, Ravi Agrawal, Sathish Reddy Indurthi, Chong Xiang, Prateek Mittal, Wenxuan Zhou',
+        venue: 'International Conference on Learning Representations (ICLR)',
+        year: 2025,
+        category: 'LLM Safety and Security',
+        selected: true,
+        award: '',
+        url: 'https://arxiv.org/abs/2410.09102',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2410.09102' },
+          { label: 'code', href: 'https://github.com/tongwu2020/ISE' }
+        ],
+        summary: 'Introduces Instructional Segment Embedding (ISE), an architectural modification that injects learnable privilege-level embeddings directly into transformer inputs to distinguish system prompts, user prompts, and untrusted data. Significantly strengthens instruction hierarchy adherence against prompt injection and jailbreak attacks with minimal overhead.',
+        bibtex: `@inproceedings{wu2025instructional,\n  title={Instructional Segment Embedding: Improving LLM Safety with Instruction Hierarchy},\n  author={Wu, Tong and Zhang, Shujian and Song, Kaiqiang and Xu, Silei and Zhao, Sanqiang and Agrawal, Ravi and Indurthi, Sathish Reddy and Xiang, Chong and Mittal, Prateek and Zhou, Wenxuan},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2025}\n}`
+      },
+      {
+        id: 8,
+        rank: 12,
+        title: 'GREATS: Online Selection of High-Quality Data for LLM Training in Every Iteration',
+        authors: 'Jiachen T. Wang, **Tong Wu**, Dawn Song, Prateek Mittal, Ruoxi Jia',
+        venue: 'Advances in Neural Information Processing Systems (NeurIPS)',
+        year: 2024,
+        category: 'Privacy & Data',
+        selected: false,
+        award: 'Spotlight Presentation',
+        url: 'https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed165f2ff227cf36c7e3ef88957dadd9-Abstract-Conference.html',
+        links: [
+          { label: 'paper', href: 'https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed165f2ff227cf36c7e3ef88957dadd9-Abstract-Conference.html' },
+          { label: 'code', href: 'https://github.com/Jiachen-T-Wang/GREATS' }
+        ],
+        summary: 'Presents GREATS, an efficient online batch selection algorithm that greedily picks training examples maximizing gradient alignment with validation objectives at every optimization step while accounting for inter-sample interactions. Accelerates LLM convergence and improves downstream performance over uniform and offline selection baselines.',
+        bibtex: `@inproceedings{wang2024greats,\n  title={GREATS: Online Selection of High-Quality Data for LLM Training in Every Iteration},\n  author={Wang, Jiachen T and Wu, Tong and Song, Dawn and Mittal, Prateek and Jia, Ruoxi},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  year={2024}\n}`
+      },
+      {
+        id: 9,
+        rank: 11,
+        title: 'Position Paper: Beyond Robustness Against Single Attack Types',
+        authors: 'Sihui Dai, Chong Xiang, **Tong Wu**, Prateek Mittal',
+        venue: 'arXiv:2405.01349 (Preprint)',
+        year: 2024,
+        category: 'Adversarial ML',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2405.01349',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2405.01349' }
+        ],
+        summary: 'Argues that trustworthy ML evaluation and defense design must move beyond isolated single-threat models toward holistic multi-threat robustness. Highlights fundamental trade-offs across threat vectors and outlines concrete research directions for unified defenses.',
+        bibtex: `@article{dai2024position,\n  title={Position Paper: Beyond Robustness Against Single Attack Types},\n  author={Dai, Sihui and Xiang, Chong and Wu, Tong and Mittal, Prateek},\n  journal={arXiv preprint arXiv:2405.01349},\n  year={2024}\n}`
+      },
+      {
+        id: 10,
+        rank: 13,
+        title: 'PatchCURE: Improving Certifiable Robustness, Model Utility, and Computation Efficiency of Adversarial Patch Defenses',
+        authors: 'Chong Xiang, **Tong Wu**, Sihui Dai, Jonathan Petit, Suman Jana, Prateek Mittal',
+        venue: 'USENIX Security Symposium',
+        year: 2024,
+        category: 'Adversarial ML',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2310.13076',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2310.13076' }
+        ],
+        summary: 'Proposes PatchCURE, a unified certified defense framework combining small-receptive-field neural architectures with large-receptive-field feature extraction and secure aggregation. Simultaneously improves certifiable patch robustness, clean accuracy, and inference latency across CNN and ViT backbones.',
+        bibtex: `@inproceedings{xiang2024patchcure,\n  title={PatchCURE: Improving Certifiable Robustness, Model Utility, and Computation Efficiency of Adversarial Patch Defenses},\n  author={Xiang, Chong and Wu, Tong and Dai, Sihui and Petit, Jonathan and Jana, Suman and Mittal, Prateek},\n  booktitle={33rd USENIX Security Symposium (USENIX Security 24)},\n  year={2024}\n}`
+      },
+      {
+        id: 11,
+        rank: 5,
+        title: 'Privacy-Preserving In-Context Learning for Large Language Models',
+        authors: '**Tong Wu***, Ashwinee Panda*, Jiachen T. Wang*, Prateek Mittal',
+        venue: 'International Conference on Learning Representations (ICLR)',
+        year: 2024,
+        category: 'Privacy & Data',
+        selected: true,
+        award: '',
+        url: 'https://arxiv.org/abs/2305.01639',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2305.01639' },
+          { label: 'code', href: 'https://github.com/tongwu2020/DP-ICL' },
+          { label: 'poster', href: 'src/PLI_DPICL.pdf' }
+        ],
+        summary: 'Formulates differentially private in-context learning (DP-ICL), enabling LLMs to leverage sensitive private demonstrations without leaking individual examples. Partitions private data into disjoint subsets and privately aggregates next-token predictions via noisy consensus with formal (&epsilon;, &delta;)-DP guarantees.',
+        bibtex: `@inproceedings{wu2024privacy,\n  title={Privacy-Preserving In-Context Learning for Large Language Models},\n  author={Wu, Tong and Panda, Ashwinee and Wang, Jiachen T and Mittal, Prateek},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2024}\n}`
+      },
+      {
+        id: 12,
+        rank: 14,
+        title: 'A Randomized Approach for Tight Privacy Accounting',
+        authors: 'Jiachen T. Wang, Saeed Mahloujifar, **Tong Wu**, Ruoxi Jia, Prateek Mittal',
+        venue: 'Advances in Neural Information Processing Systems (NeurIPS)',
+        year: 2023,
+        category: 'Privacy & Data',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2304.07927',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2304.07927' }
+        ],
+        summary: 'Develops a randomized Monte Carlo estimation framework for computing tighter differential privacy guarantees of complex composed mechanisms. Yields sharper privacy-utility trade-offs than worst-case analytical accountants when closed-form privacy loss distributions are intractable.',
+        bibtex: `@inproceedings{wang2023randomized,\n  title={A Randomized Approach for Tight Privacy Accounting},\n  author={Wang, Jiachen T and Mahloujifar, Saeed and Wu, Tong and Jia, Ruoxi and Mittal, Prateek},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  year={2023}\n}`
+      },
+      {
+        id: 13,
+        rank: 7,
+        title: 'Uncovering Adversarial Risks of Test-Time Adaptation',
+        authors: '**Tong Wu**, Feiran Jia, Xiangyu Qi, Jiachen T. Wang, Vikash Sehwag, Saeed Mahloujifar, Prateek Mittal',
+        venue: 'International Conference on Machine Learning (ICML)',
+        year: 2023,
+        category: 'Adversarial ML',
+        selected: true,
+        award: '',
+        url: 'https://arxiv.org/abs/2301.12576',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2301.12576' },
+          { label: 'project', href: 'tta_risk/index.html' },
+          { label: 'code', href: 'https://github.com/inspire-group/tta_risk' }
+        ],
+        summary: 'Reveals that test-time adaptation (TTA) methods updating normalization statistics or model parameters on unlabeled test batches introduce a severe new attack surface. Demonstrates that a small number of crafted malicious test inputs can corrupt batch adaptation and cause widespread misclassification of benign samples.',
+        bibtex: `@inproceedings{wu2023uncovering,\n  title={Uncovering Adversarial Risks of Test-Time Adaptation},\n  author={Wu, Tong and Jia, Feiran and Qi, Xiangyu and Wang, Jiachen T and Sehwag, Vikash and Mahloujifar, Saeed and Mittal, Prateek},\n  booktitle={International Conference on Machine Learning (ICML)},\n  year={2023}\n}`
+      },
+      {
+        id: 14,
+        rank: 15,
+        title: 'Towards A Proactive ML Approach for Detecting Backdoor Poison Samples',
+        authors: 'Xiangyu Qi, Tinghao Xie, Jiachen T. Wang, **Tong Wu**, Saeed Mahloujifar, Prateek Mittal',
+        venue: 'USENIX Security Symposium',
+        year: 2023,
+        category: 'Adversarial ML',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2205.13616',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2205.13616' },
+          { label: 'code', href: 'https://github.com/Unispac/Fight-Poison-With-Poison' }
+        ],
+        summary: 'Introduces Confusion Training, a proactive poison detection defense that intentionally injects benign confusion signals during training to decouple clean features from backdoor triggers. Reliably isolates poisoned training samples across diverse backdoor attacks without relying on fragile latent-separability assumptions.',
+        bibtex: `@inproceedings{qi2023towards,\n  title={Towards A Proactive ML Approach for Detecting Backdoor Poison Samples},\n  author={Qi, Xiangyu and Xie, Tinghao and Wang, Jiachen T and Wu, Tong and Mahloujifar, Saeed and Mittal, Prateek},\n  booktitle={32nd USENIX Security Symposium (USENIX Security 23)},\n  year={2023}\n}`
+      },
+      {
+        id: 15,
+        rank: 16,
+        title: 'Short: Certifiably Robust Perception Against Adversarial Patch Attacks: A Survey',
+        authors: 'Chong Xiang, Chawin Sitawarin, **Tong Wu**, Prateek Mittal',
+        venue: 'NDSS Symposium on Vehicle Security and Privacy (VehicleSec)',
+        year: 2023,
+        category: 'Adversarial ML',
+        selected: false,
+        award: 'Best Short/WIP Paper Award Runner-Up',
+        url: 'https://www.ndss-symposium.org/ndss-paper/auto-draft-379/',
+        links: [
+          { label: 'paper', href: 'https://www.ndss-symposium.org/ndss-paper/auto-draft-379/' },
+          { label: 'video', href: 'https://drive.google.com/file/d/1XXZkufk2ueLvNl7QUlxevyeNeEDjI-70/view?usp=share_link' },
+          { label: 'poster', href: 'https://drive.google.com/file/d/1vPfkU0tPVQ-aBC_mEa_LsYZkmjPqyiEP/view?usp=share_link' },
+          { label: 'leaderboard', href: 'https://github.com/inspire-group/patch-defense-leaderboard' }
+        ],
+        summary: 'Surveys certifiably robust perception defenses against adversarial patches for safety-critical autonomous systems, organizing methods across image classification and object detection and introducing a standardized public benchmark leaderboard.',
+        bibtex: `@inproceedings{xiang2023short,\n  title={Short: Certifiably Robust Perception Against Adversarial Patch Attacks: A Survey},\n  author={Xiang, Chong and Sitawarin, Chawin and Wu, Tong and Mittal, Prateek},\n  booktitle={Symposium on Vehicle Security and Privacy (VehicleSec)},\n  year={2023}\n}`
+      },
+      {
+        id: 16,
+        rank: 17,
+        title: 'Just Rotate it: Deploying Backdoor Attacks via Rotation Transformation',
+        authors: '**Tong Wu**, Jiachen T. Wang, Vikash Sehwag, Saeed Mahloujifar, Prateek Mittal',
+        venue: 'ACM Workshop on Artificial Intelligence and Security (AISec)',
+        year: 2022,
+        category: 'Adversarial ML',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2207.10825',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2207.10825' },
+          { label: 'code', href: 'https://github.com/inspire-group/Rotation_BD' },
+          { label: 'demo', href: 'https://youtu.be/6JIF8wnX34M' }
+        ],
+        summary: 'Demonstrates that simple physical rotation transformations can serve as stealthy, natural, and physically realizable backdoor triggers without adding visible artifacts or stickers. Evaluates attack effectiveness across digital and physical-world deployments.',
+        bibtex: `@inproceedings{wu2022just,\n  title={Just Rotate it: Deploying Backdoor Attacks via Rotation Transformation},\n  author={Wu, Tong and Wang, Jiachen T and Sehwag, Vikash and Mahloujifar, Saeed and Mittal, Prateek},\n  booktitle={Proceedings of the 15th ACM Workshop on Artificial Intelligence and Security (AISec)},\n  year={2022}\n}`
+      },
+      {
+        id: 17,
+        rank: 18,
+        title: 'Adversarial Robustness of Deep Sensor Fusion Models',
+        authors: 'Shaojie Wang, **Tong Wu**, Ayan Chakrabarti, Yevgeniy Vorobeychik',
+        venue: 'IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)',
+        year: 2022,
+        category: 'Adversarial ML',
+        selected: false,
+        award: '',
+        url: 'https://arxiv.org/abs/2006.13192',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2006.13192' },
+          { label: 'code', href: 'https://github.com/Jossome/RobustSensorFusion' }
+        ],
+        summary: 'Studies the adversarial vulnerability of multi-modal deep sensor fusion architectures when a subset of sensors is compromised. Proposes robust fusion training and architectural techniques that maintain high accuracy under single-modality and cross-modality perturbations.',
+        bibtex: `@inproceedings{wang2022adversarial,\n  title={Adversarial Robustness of Deep Sensor Fusion Models},\n  author={Wang, Shaojie and Wu, Tong and Chakrabarti, Ayan and Vorobeychik, Yevgeniy},\n  booktitle={IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  year={2022}\n}`
+      },
+      {
+        id: 18,
+        rank: 20,
+        title: 'Can Optical Trojans Assist Adversarial Perturbations?',
+        authors: 'Adith Boloor, **Tong Wu**, Patrick Naughton, Ayan Chakrabarti, Xuan Zhang, Yevgeniy Vorobeychik',
+        venue: 'ICCV Workshop on Adversarial Robustness in the Real World (AROW)',
+        year: 2021,
+        category: 'Adversarial ML',
+        selected: false,
+        award: '',
+        url: 'https://openaccess.thecvf.com/content/ICCV2021W/AROW/html/Boloor_Can_Optical_Trojans_Assist_Adversarial_Perturbations_ICCVW_2021_paper.html',
+        links: [
+          { label: 'paper', href: 'https://openaccess.thecvf.com/content/ICCV2021W/AROW/html/Boloor_Can_Optical_Trojans_Assist_Adversarial_Perturbations_ICCVW_2021_paper.html' }
+        ],
+        summary: 'Investigates hardware-level optical trojans embedded in camera imaging optics and shows how subtle optical distortions can amplify downstream adversarial perturbations against vision classifiers.',
+        bibtex: `@inproceedings{boloor2021optical,\n  title={Can Optical Trojans Assist Adversarial Perturbations?},\n  author={Boloor, Adith and Wu, Tong and Naughton, Patrick and Chakrabarti, Ayan and Zhang, Xuan and Vorobeychik, Yevgeniy},\n  booktitle={IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)},\n  year={2021}\n}`
+      },
+      {
+        id: 19,
+        rank: 19,
+        title: 'Systems and Methods for Defending Against Physical Attacks on Image Classification',
+        authors: 'Yevgeniy Vorobeychik, **Tong Wu**, Liang Tong',
+        venue: 'US Patent US20210300433A1',
+        year: 2021,
+        category: 'Adversarial ML',
+        selected: false,
+        award: '',
+        url: 'https://patents.google.com/patent/US20210300433A1/en',
+        links: [
+          { label: 'patent', href: 'https://patents.google.com/patent/US20210300433A1/en' }
+        ],
+        summary: 'Patented training methodology and system for hardening neural image classifiers against physically realizable adversarial patches and occlusions using adversarial rectangular occlusion generation.',
+        bibtex: `@misc{vorobeychik2021systems,\n  title={Systems and methods for defending against physical attacks on image classification},\n  author={Vorobeychik, Yevgeniy and Wu, Tong and Tong, Liang},\n  year={2021},\n  note={US Patent App. US20210300433A1}\n}`
+      },
+      {
+        id: 20,
+        rank: 8,
+        title: 'Defending against Physically Realizable Attacks on Image Classification',
+        authors: '**Tong Wu**, Liang Tong, Yevgeniy Vorobeychik',
+        venue: 'International Conference on Learning Representations (ICLR)',
+        year: 2020,
+        category: 'Adversarial ML',
+        selected: true,
+        award: 'Spotlight Presentation',
+        url: 'https://arxiv.org/abs/1909.09552',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/1909.09552' },
+          { label: 'code', href: 'https://github.com/tongwu2020/phattacks' },
+          { label: 'video', href: 'https://iclr.cc/virtual_2020/poster_H1xscnEKDr.html' },
+          { label: 'slides', href: 'src/ptattack.pdf' }
+        ],
+        summary: 'Introduces Defense against Occlusion Attacks (DOA), an adversarial training framework grounded in a rectangular occlusion threat model that captures real-world physical sticker and eyeglass attacks. Achieves strong empirical robustness against physical attacks on traffic sign and face recognition.',
+        bibtex: `@inproceedings{wu2020defending,\n  title={Defending against Physically Realizable Attacks on Image Classification},\n  author={Wu, Tong and Tong, Liang and Vorobeychik, Yevgeniy},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2020}\n}`
+      }
+    ];
+
+    // App State
+    const state = {
+      category: 'All',
+      sort: 'featured',
+      search: '',
+      openBibtex: {}
+    };
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove('show');
+      }, 2200);
+    }
+
+    // Clipboard helper with fallback
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatAuthors(raw) {
+      return raw.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getFilteredPapers() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = PAPERS.filter(function (p) {
+        const matchCat =
+          state.category === 'All' ||
+          (state.category === 'Selected' ? p.selected : p.category === state.category);
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = (
+          p.title + ' ' + p.authors + ' ' + p.venue + ' ' + p.year + ' ' + p.summary + ' ' + p.award + ' ' + p.category
+        ).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+
+      filtered.sort(function (a, b) {
+        if (state.sort === 'year-desc') {
+          return (b.year - a.year) || (a.rank - b.rank);
+        }
+        if (state.sort === 'year-asc') {
+          return (a.year - b.year) || (b.rank - a.rank);
+        }
+        return a.rank - b.rank;
+      });
+
+      return filtered;
+    }
+
+    function renderPapers() {
+      const container = document.getElementById('papers-container');
+      const countEl = document.getElementById('results-count');
+      if (!container || !countEl) return;
+
+      const list = getFilteredPapers();
+      countEl.textContent = 'Showing ' + list.length + ' of ' + PAPERS.length + ' publications';
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">No papers match your current filter. Try clearing the search box or selecting <strong>All</strong>.</div>';
+        return;
+      }
+
+      const htmlParts = list.map(function (p) {
+        const bibOpen = Boolean(state.openBibtex[p.id]);
+        const titleHtml = p.url
+          ? '<a class="paper-title" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(p.title) + '</a>'
+          : '<span class="paper-title-plain">' + escapeHtml(p.title) + '</span>';
+
+        const linkItems = (p.links || []).map(function (lk) {
+          const isExternal = /^https?:\/\//.test(lk.href);
+          const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return '<a href="' + escapeHtml(lk.href) + '"' + targetAttrs + '>' + escapeHtml(lk.label) + '</a>';
+        });
+
+        linkItems.push(
+          '<button type="button" class="link-btn bibtex-toggle" data-id="' + p.id + '">' + (bibOpen ? 'hide bibtex' : 'bibtex') + '</button>'
+        );
+
+        const awardHtml = p.award
+          ? '<span class="paper-award">(' + escapeHtml(p.award) + ')</span>'
+          : '';
+
+        const bibHtml = bibOpen
+          ? '<div class="bibtex-panel">' +
+              '<button type="button" class="bibtex-copy-btn" data-copy-id="' + p.id + '">Copy</button>' +
+              '<pre>' + escapeHtml(p.bibtex) + '</pre>' +
+            '</div>'
+          : '';
+
+        return (
+          '<article class="paper-row">' +
+            '<div class="paper-thumb-col">' +
+              '<div class="paper-thumb-box">' +
+                (THUMBNAILS[p.id] || '') +
+              '</div>' +
+            '</div>' +
+            '<div class="paper-body">' +
+              '<div>' + titleHtml + '</div>' +
+              '<div class="paper-authors">' + formatAuthors(escapeHtml(p.authors)) + '</div>' +
+              '<div class="paper-venue-line">' +
+                '<span class="paper-venue">' + escapeHtml(p.venue) + ', ' + p.year + '</span>' +
+                awardHtml +
+              '</div>' +
+              '<div class="paper-links">' + linkItems.join('<span class="sep">/</span>') + '</div>' +
+              '<p class="paper-summary">' + p.summary + '</p>' +
+              bibHtml +
+            '</div>' +
+          '</article>'
+        );
+      });
+
+      container.innerHTML = htmlParts.join('');
+    }
+
+    // Event wiring
+    document.addEventListener('DOMContentLoaded', function () {
+      renderPapers();
+
+      // Category filter pills
+      const filterGroup = document.getElementById('category-filters');
+      if (filterGroup) {
+        filterGroup.addEventListener('click', function (e) {
+          const btn = e.target.closest('button[data-category]');
+          if (!btn) return;
+          state.category = btn.getAttribute('data-category') || 'All';
+          filterGroup.querySelectorAll('.pill').forEach(function (el) {
+            el.classList.toggle('active', el === btn);
+          });
+          renderPapers();
+        });
+      }
+
+      // Search input
+      const searchInput = document.getElementById('paper-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          state.search = searchInput.value;
+          renderPapers();
+        });
+      }
+
+      // Sort dropdown
+      const sortSelect = document.getElementById('paper-sort');
+      if (sortSelect) {
+        sortSelect.addEventListener('change', function () {
+          state.sort = sortSelect.value;
+          renderPapers();
+        });
+      }
+
+      // Delegated BibTeX toggle & copy buttons
+      const papersContainer = document.getElementById('papers-container');
+      if (papersContainer) {
+        papersContainer.addEventListener('click', function (e) {
+          const toggleBtn = e.target.closest('.bibtex-toggle');
+          if (toggleBtn) {
+            const id = Number(toggleBtn.getAttribute('data-id'));
+            state.openBibtex[id] = !state.openBibtex[id];
+            renderPapers();
+            return;
+          }
+          const copyBtn = e.target.closest('.bibtex-copy-btn');
+          if (copyBtn) {
+            const id = Number(copyBtn.getAttribute('data-copy-id'));
+            const paper = PAPERS.find(function (item) { return item.id === id; });
+            if (paper) {
+              copyTextToClipboard(paper.bibtex, 'BibTeX copied to clipboard');
+            }
+          }
+        });
+      }
+
+      // Email popover toggle + copy
+      const emailBtn = document.getElementById('email-popover-btn');
+      const emailPopover = document.getElementById('email-popover');
+      const emailPopoverClose = document.getElementById('email-popover-close');
+      const emailCopyBtn = document.getElementById('email-copy-btn');
+      if (emailBtn && emailPopover) {
+        function closeEmailPopover() {
+          emailPopover.classList.remove('open');
+          emailBtn.setAttribute('aria-expanded', 'false');
+        }
+        emailBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = emailPopover.classList.toggle('open');
+          emailBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        if (emailCopyBtn) {
+          emailCopyBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            copyTextToClipboard('tongwu98@outlook.com', 'Email copied to clipboard');
+          });
+        }
+        if (emailPopoverClose) {
+          emailPopoverClose.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeEmailPopover();
+          });
+        }
+        emailPopover.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+        document.addEventListener('click', closeEmailPopover);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeEmailPopover();
+        });
+      }
+    });
+  </script>
 </body>
-
 </html>
